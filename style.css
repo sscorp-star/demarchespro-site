@@ -1,0 +1,187 @@
+/* DémarchesPro : « la facture annotée ».
+   Encre de tampon violette, papier froid, surligneur jaune pour les nouvelles mentions.
+   Typo DIN (Bahnschrift sous Windows) : la police des normes et des formulaires. */
+:root {
+  --encre: #3b2a8f;          /* tampon administratif */
+  --encre-fonce: #261a63;
+  --encre-pale: #ecebf8;
+  --carbone: #1b1a26;        /* texte */
+  --gris: #5b5d6e;
+  --papier: #f1f2f6;         /* fond de page */
+  --feuille: #ffffff;
+  --reglure: #d8dbe4;
+  --surligneur: #ffe873;
+  --vert: #1e7a52;
+  --rouge: #a3262f;
+  --ambre: #8a5a00;
+  --din: "Bahnschrift", "DIN Alternate", "D-DIN", "DIN 2014", "Arial Narrow", system-ui, sans-serif;
+  --texte: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --gouttiere: clamp(1.1rem, 4vw, 2rem);
+  --colonne: 44rem;
+  --large: 70rem;
+}
+*, *::before, *::after { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; font: 1.0625rem/1.65 var(--texte); color: var(--carbone); background: var(--papier) }
+a { color: var(--encre); text-decoration-thickness: 1px; text-underline-offset: .18em }
+a:hover { color: var(--encre-fonce); text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; border-radius: 2px }
+.wrap { max-width: var(--large); margin: 0 auto; padding: 0 var(--gouttiere) }
+.small { font-size: .875rem; color: var(--gris) }
+
+/* ---------- En-tête ---------- */
+header.top { background: var(--feuille); border-bottom: 1px solid var(--reglure); position: sticky; top: 0; z-index: 5 }
+header.top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem }
+.brand { display: inline-flex; align-items: center; gap: .55rem; font: 600 1.3rem/1 var(--din); font-stretch: 90%;
+  color: var(--carbone); text-decoration: none; letter-spacing: -.01em; flex: none }
+.brand svg { width: 1.7rem; height: 1.7rem }
+.brand:hover { color: var(--encre) }
+nav { display: flex; gap: .25rem 1.25rem; margin-left: auto; overflow-x: auto; scrollbar-width: none }
+nav::-webkit-scrollbar { display: none }
+nav a { font: 500 .95rem/1 var(--din); color: var(--gris); text-decoration: none; padding: .6rem 0; white-space: nowrap;
+  border-bottom: 2px solid transparent }
+nav a:hover, nav a[aria-current="page"] { color: var(--carbone); border-bottom-color: var(--encre) }
+nav a.nav-offre { color: var(--encre); font-weight: 600 }
+@media (max-width: 1000px) {
+  header.top { position: static }
+  header.top .wrap { flex-wrap: wrap; gap: 0; padding-top: .6rem }
+  nav { width: 100% }
+}
+
+/* ---------- Mise en page : colonne de lecture, blocs larges ---------- */
+main { display: grid; grid-template-columns: 1fr min(var(--large) - 2 * var(--gouttiere), 100% - 2 * var(--gouttiere)) 1fr; padding: 3rem 0 1rem }
+main > * { grid-column: 2; max-width: var(--colonne) }
+main > .hero, main > .grid3, main > .wide { max-width: none }
+
+h1, h2, h3 { font-family: var(--din); font-weight: 600; letter-spacing: -.015em; line-height: 1.1; text-wrap: balance }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-stretch: 88%; margin: 0 0 1rem }
+h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); font-stretch: 92%; margin: 2.75rem 0 .75rem }
+h3 { font-size: 1.2rem; margin: 1.75rem 0 .5rem }
+p, ul, ol { margin: 0 0 1rem }
+li { margin-bottom: .35rem }
+.lead { font-size: 1.2rem; line-height: 1.55; color: #3c3d4c; max-width: 36rem; margin-bottom: 1.75rem }
+b, strong { font-weight: 600 }
+
+/* ---------- Boutons ---------- */
+button, .btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 1.05rem/1 var(--din); letter-spacing: .005em;
+  background: var(--encre); color: #fff; border: 0; border-radius: 3px; padding: 1rem 1.4rem; cursor: pointer;
+  text-decoration: none; box-shadow: 0 2px 0 var(--encre-fonce) }
+button:hover, .btn:hover { background: var(--encre-fonce); color: #fff }
+button:active, .btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--encre-fonce) }
+
+/* ---------- Accueil : la facture annotée ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 29rem); gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  padding-bottom: 4.5rem }
+.hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.25rem); font-stretch: 82%; line-height: .98 }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem }
+.hero-actions .small { margin: 0 }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr } .hero .facture { max-width: 30rem } }
+
+.facture { position: relative; margin: 0; background: var(--feuille); padding: 1.6rem 1.6rem 1.3rem 1.9rem; font: .9rem/1.45 var(--din);
+  border: 1px solid var(--reglure); box-shadow: 0 18px 40px -24px rgba(38, 26, 99, .4); transform: rotate(-1.2deg) }
+.facture::before { /* bord perforé du carnet à souches */
+  content: ""; position: absolute; top: 0; bottom: 0; left: .55rem; width: 6px;
+  background: radial-gradient(circle, var(--papier) 2px, transparent 2.5px) 0 0 / 6px 11px repeat-y }
+.f-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 2px solid var(--carbone);
+  padding-bottom: .6rem; margin-bottom: .9rem }
+.f-head b { font-size: 1.35rem; font-stretch: 85% }
+.f-head span { color: var(--gris); font-size: .8rem }
+.f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.2rem; margin-bottom: 1rem }
+.f-grid > div > span:first-child { display: block; color: var(--gris); font-size: .78rem }
+.f-lines { width: 100%; border-collapse: collapse; background: none; margin-bottom: .8rem; font-size: inherit }
+.f-lines td { border: 0; border-bottom: 1px solid var(--reglure); padding: .35rem 0 }
+.f-lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 1rem }
+.f-lines tr:last-child td { border-bottom: 2px solid var(--carbone); font-weight: 700 }
+.mark { background: linear-gradient(transparent 38%, var(--surligneur) 38%); padding: 0 .2em; margin-left: -.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.note { display: block; font-size: .74rem; color: var(--encre); font-weight: 600 }
+.f-foot { font-size: .8rem; color: var(--gris); padding-right: 6.5rem }
+.stamp { position: absolute; right: -1.8rem; bottom: -3.4rem; width: 8rem; height: 8rem; border-radius: 50%;
+  border: 3px double var(--encre); color: var(--encre); display: grid; place-content: center; text-align: center;
+  transform: rotate(-14deg); background: rgba(255, 255, 255, .6); font-family: var(--din);
+  animation: tampon .5s cubic-bezier(.2, 1.4, .4, 1) .45s both }
+.stamp b { display: block; font-size: 2.2rem; line-height: 1; font-stretch: 78%; letter-spacing: -.02em }
+.stamp span { font-size: .74rem; line-height: 1.2; padding: .25rem 1rem 0 }
+@keyframes tampon { from { opacity: 0; transform: rotate(-26deg) scale(1.7) } to { opacity: 1; transform: rotate(-14deg) scale(1) } }
+@media (max-width: 560px) {
+  .facture { transform: none; padding: 1.2rem 1.1rem 1.1rem 1.5rem; font-size: .84rem }
+  .f-grid { grid-template-columns: 1fr }
+  .stamp { width: 6.6rem; height: 6.6rem; right: -.4rem; bottom: -3rem } .stamp b { font-size: 1.75rem }
+}
+
+/* ---------- Diagnostic ---------- */
+.card { background: var(--feuille); border: 1px solid var(--reglure); border-radius: 4px; padding: clamp(1.2rem, 3vw, 2rem); margin-bottom: 1.25rem }
+form.card { border-top: 4px solid var(--encre); scroll-margin-top: 5rem }
+.q { padding: 1.1rem 0; border-bottom: 1px dashed var(--reglure) }
+.q:first-child { padding-top: 0 }
+.q b { display: block; font: 600 1.1rem/1.3 var(--din); margin-bottom: .75rem }
+.opts { display: flex; flex-wrap: wrap; gap: .5rem }
+.opts label { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--reglure); border-radius: 3px;
+  padding: .6rem .9rem; cursor: pointer; background: var(--feuille); font-size: .97rem; line-height: 1.3 }
+.opts label:hover { border-color: var(--encre) }
+.opts input { accent-color: var(--encre); margin: 0 }
+.opts label:has(input:checked) { border-color: var(--encre); background: var(--encre-pale); color: var(--encre-fonce) }
+.opts label:has(input:focus-visible) { outline: 3px solid var(--encre); outline-offset: 2px }
+form.card button { margin-top: 1.4rem }
+#result { display: none; border-left: 4px solid var(--vert); scroll-margin-top: 5rem }
+.step { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--reglure) }
+.step:last-child { border: 0 }
+.tag { justify-self: start; font: 600 .8rem/1 var(--din); padding: .4rem .55rem; border-radius: 2px; border: 1.5px solid currentColor; height: fit-content }
+.now { color: var(--rouge); background: #fbecee }
+.soon { color: var(--ambre); background: #fdf3df }
+.info { color: var(--vert); background: #e7f3ed }
+.cta { display: none; margin-top: 1rem }
+@media (max-width: 520px) { .step { grid-template-columns: 1fr; gap: .4rem } }
+
+/* ---------- Trois volets ---------- */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1rem; margin-bottom: 2rem; border-top: 2px solid var(--carbone) }
+.grid3 .card { margin: 0; border: 0; border-radius: 0; background: none; padding: 1.25rem 1.5rem 1.25rem 0 }
+.grid3 .card + .card { border-left: 1px solid var(--reglure); padding-left: 1.5rem }
+.grid3 b { display: block; font: 600 1.35rem/1.15 var(--din); font-stretch: 90%; margin-bottom: .5rem; color: var(--encre) }
+@media (max-width: 760px) {
+  .grid3 { grid-template-columns: 1fr }
+  .grid3 .card + .card { border-left: 0; border-top: 1px solid var(--reglure); padding-left: 0 }
+}
+
+/* ---------- Offre : coupon à détacher ---------- */
+.offer-box { position: relative; background: var(--encre-fonce); color: #fff; border-radius: 4px; margin: 2.5rem 0;
+  padding: clamp(1.4rem, 3vw, 2rem) clamp(1.4rem, 3vw, 2rem) clamp(1.4rem, 3vw, 2rem) clamp(2rem, 4vw, 2.8rem) }
+.offer-box::before { content: ""; position: absolute; left: .95rem; top: 1rem; bottom: 1rem; border-left: 2px dashed rgba(255, 255, 255, .35) }
+.offer-box > b { display: block; font: 600 1.4rem/1.2 var(--din); font-stretch: 90%; margin-bottom: .4rem }
+.offer-box p { color: #dcd8f3 }
+.offer-box a:not(.btn) { color: #fff }
+.offer-box .btn { background: var(--surligneur); color: var(--carbone); box-shadow: 0 2px 0 #c9b43a }
+.offer-box .btn:hover { background: #fff; color: var(--carbone) }
+.offer-box .small { color: #c4bdea; margin: .9rem 0 0 }
+.price { font: 700 2.4rem/1 var(--din); font-stretch: 85%; letter-spacing: -.02em; margin: .4rem 0 .8rem }
+.price .small { font: .9rem var(--texte); letter-spacing: 0 }
+
+/* ---------- Étapes, tableaux, FAQ ---------- */
+.steps { counter-reset: s; list-style: none; padding: 0; border-left: 2px solid var(--reglure); margin-left: 1rem }
+.steps li { counter-increment: s; padding: .4rem 0 1rem 1.9rem; position: relative }
+.steps li::before { content: counter(s); position: absolute; left: -1.07rem; top: .3rem; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--papier); border: 2px solid var(--encre); color: var(--encre); font: 700 .95rem/1.75rem var(--din); text-align: center }
+table { border-collapse: collapse; width: 100%; background: var(--feuille); font-size: .95rem; margin-bottom: 1.25rem }
+th { font-family: var(--din); font-weight: 600; background: var(--encre-pale); color: var(--encre-fonce) }
+td, th { border: 1px solid var(--reglure); padding: .6rem .75rem; text-align: left; vertical-align: top }
+.faq { margin-top: 3rem }
+.faq details { border-bottom: 1px solid var(--reglure) }
+.faq details:first-of-type { border-top: 2px solid var(--carbone) }
+.faq summary { cursor: pointer; list-style: none; font: 600 1.08rem/1.35 var(--din); padding: 1rem 2.2rem 1rem 0; position: relative }
+.faq summary::-webkit-details-marker { display: none }
+.faq summary::after { content: "+"; position: absolute; right: .2rem; top: .8rem; font: 400 1.6rem/1 var(--din); color: var(--encre) }
+.faq details[open] summary::after { content: "−" }
+.faq details p { margin: 0 0 1.1rem; color: #3c3d4c }
+
+.guides { list-style: none; padding: 0; border-top: 2px solid var(--carbone) }
+.guides li { margin: 0; border-bottom: 1px solid var(--reglure) }
+.guides a { display: block; padding: .8rem 0; font: 500 1.08rem/1.35 var(--din); text-decoration: none }
+.guides a:hover { text-decoration: underline }
+
+/* ---------- Pied de page ---------- */
+footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--reglure); background: var(--feuille) }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 3rem; align-items: start }
+footer p { margin: 0 0 .6rem; max-width: 46rem }
+.foot-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-family: var(--din) }
+@media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important } }

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facture électronique 2027 : diagnostic gratuit pour auto-entrepreneurs et TPE | DémarchesPro</title>
+<meta name="description" content="Êtes-vous prêt pour la facture électronique ? Diagnostic gratuit en 2 minutes : vos dates, vos obligations et votre plan d&#x27;action. Sans inscription.">
+<link rel="canonical" href="https://www.demarchespro.fr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="DémarchesPro">
+<meta property="og:title" content="Facture électronique 2027 : diagnostic gratuit pour auto-entrepreneurs et TPE | DémarchesPro">
+<meta property="og:description" content="Êtes-vous prêt pour la facture électronique ? Diagnostic gratuit en 2 minutes : vos dates, vos obligations et votre plan d&#x27;action. Sans inscription.">
+<meta property="og:url" content="https://www.demarchespro.fr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=d0f6813c12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Suis-je concerné si je suis auto-entrepreneur sans TVA ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les micro-entrepreneurs en franchise de TVA restent assujettis : ils doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026 et les émettre à partir du 1er septembre 2027 pour leurs clients professionnels en France."}}, {"@type": "Question", "name": "La réforme a-t-elle été suspendue ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, à ce jour. Une suspension pour les petites entreprises a été votée à l'Assemblée nationale le 3 novembre 2026, mais elle est tombée le lendemain avec le rejet de la partie recettes du budget. Le calendrier reste applicable tant qu'aucun texte n'est publié."}}, {"@type": "Question", "name": "Un PDF envoyé par e-mail reste-t-il valable ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas pour les factures entre entreprises établies en France à partir de votre date d'émission obligatoire : il faut une facture structurée (Factur-X, UBL ou CII) transmise via une plateforme agréée."}}, {"@type": "Question", "name": "Le diagnostic est-il vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il ne demande ni inscription ni e-mail, et vos réponses ne quittent pas votre navigateur."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 4h30l12 12v44H12z" fill="#3b2a8f"/><path d="M42 4v12h12" fill="#9c92dd"/><path d="M21 36l7 7 15-16" fill="none" stroke="#ffe873" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>DémarchesPro</a>
+<nav aria-label="Navigation principale"><a href="/" aria-current="page">Diagnostic</a><a href="/facture-electronique-auto-entrepreneur.html">Auto-entrepreneurs</a><a href="/mentions-obligatoires-facture-electronique.html">Mentions</a><a href="/plateforme-agreee.html">Plateformes</a><a href="/report-facturation-electronique.html">Report ?</a><a href="/accompagnement.html" class="nav-offre">Accompagnement</a></nav></div></header>
+<main>
+<section class="hero">
+<div>
+<h1>Facture électronique&nbsp;: êtes-vous prêt&nbsp;?</h1>
+<p class="lead">Auto-entrepreneur, TPE ou PME : découvrez en 2 minutes ce que la réforme change pour vous, vos dates limites et les étapes à suivre.</p>
+<div class="hero-actions"><a class="btn" href="#quiz">Faire le diagnostic gratuit</a>
+<p class="small">Sans inscription. Vos réponses restent dans votre navigateur.</p></div>
+</div>
+<figure class="facture" aria-label="Exemple de facture conforme à la réforme, avec les nouvelles mentions surlignées">
+<div class="f-head"><b>Facture n° 2027-018</b><span>Exemple</span></div>
+<div class="f-grid">
+<div><span>Émetteur</span>Votre micro-entreprise<br>SIREN 123 456 789</div>
+<div><span>Client</span>Atelier Durand SARL<br><span class="mark">SIREN 987 654 321</span><span class="note">Nouvelle mention</span></div>
+<div><span>Nature de l'opération</span><span class="mark">Prestation de services</span><span class="note">Nouvelle mention</span></div>
+<div><span>Format</span><span class="mark">Factur-X (PDF + XML)</span><span class="note">Envoyée via une plateforme agréée</span></div>
+</div>
+<table class="f-lines"><tr><td>Création d'un site vitrine</td><td>1 200,00 €</td></tr>
+<tr><td>Maintenance, 3 mois</td><td>180,00 €</td></tr>
+<tr><td>Total à payer</td><td>1 380,00 €</td></tr></table>
+<p class="f-foot">TVA non applicable, art. 293 B du CGI</p>
+<div class="stamp" aria-live="polite"><b id="stamp-days">2027</b><span id="stamp-label">émission électronique</span></div>
+</figure>
+</section>
+
+<form class="card" id="quiz" onsubmit="event.preventDefault(); diagnose();">
+  <div class="q"><b>1. Quelle est la taille de votre entreprise ?</b><div class="opts">
+    <label><input type="radio" name="size" value="micro" required>Micro-entreprise / auto-entrepreneur</label>
+    <label><input type="radio" name="size" value="pme">TPE ou PME</label>
+    <label><input type="radio" name="size" value="eti">ETI ou grande entreprise</label></div></div>
+  <div class="q"><b>2. Facturez-vous d'autres entreprises établies en France ?</b><div class="opts">
+    <label><input type="radio" name="b2b" value="oui" required>Oui</label>
+    <label><input type="radio" name="b2b" value="non">Non, uniquement des particuliers ou l'étranger</label></div></div>
+  <div class="q"><b>3. Vendez-vous aussi à des particuliers ou à des clients étrangers ?</b><div class="opts">
+    <label><input type="radio" name="other" value="oui" required>Oui</label>
+    <label><input type="radio" name="other" value="non">Non</label></div></div>
+  <div class="q"><b>4. Comment faites-vous vos factures aujourd'hui ?</b><div class="opts">
+    <label><input type="radio" name="tool" value="manuel" required>Word, Excel ou à la main</label>
+    <label><input type="radio" name="tool" value="logiciel">Un logiciel de facturation</label>
+    <label><input type="radio" name="tool" value="comptable">Mon expert-comptable s'en occupe</label></div></div>
+  <div class="q"><b>5. Avez-vous choisi une plateforme agréée pour recevoir vos factures ?</b><div class="opts">
+    <label><input type="radio" name="pa" value="oui" required>Oui</label>
+    <label><input type="radio" name="pa" value="non">Non</label>
+    <label><input type="radio" name="pa" value="nsp">Je ne sais pas ce que c'est</label></div></div>
+  <button type="submit">Voir mon diagnostic</button>
+</form>
+
+<div class="card" id="result">
+  <h2 style="margin-top:0">Votre plan d'action</h2>
+  <div id="steps"></div>
+  <div class="cta" id="cta-compare"><a class="btn" id="compare-link" href="#" rel="sponsored noopener">Comparer des solutions de facturation compatibles</a>
+    <div class="small">Lien partenaire : nous pouvons percevoir une commission si vous souscrivez, sans surcoût pour vous.</div></div>
+  <div class="cta" id="cta-help"><div class="offer-box" style="margin:14px 0 0"><b>Vous préférez être guidé pas à pas ?</b>
+    <p style="margin:6px 0 12px">En 1 h 30 de visioconférence, on choisit ensemble votre plateforme, on paramètre la réception et on met à jour votre modèle de facture.</p>
+    <a class="btn" id="help-link" href="#">Voir l'accompagnement (149 €)</a></div></div>
+  <p class="small">Pour aller plus loin : <a href="/plateforme-agreee.html">comment choisir une plateforme agréée</a> · <a href="/facture-electronique-auto-entrepreneur.html">ce qui change pour les auto-entrepreneurs</a>.</p>
+</div>
+
+<h2>Ce que la réforme change concrètement</h2>
+<div class="grid3">
+  <div class="card"><b>Recevoir</b>Depuis le 1er septembre 2026, toutes les entreprises, même les micro-entreprises, doivent pouvoir recevoir des factures électroniques via une plateforme agréée.</div>
+  <div class="card"><b>Émettre</b>Au 1er septembre 2027, les PME, TPE et micro-entreprises devront émettre leurs factures professionnelles au format électronique.</div>
+  <div class="card"><b>Nouvelles mentions</b>SIREN du client, nature de l'opération, adresse de livraison si différente… Vos modèles de facture doivent évoluer. <a href="/mentions-obligatoires-facture-electronique.html">Voir la liste</a></div>
+</div>
+<h2>Guides pratiques</h2>
+<ul class="guides">
+  <li><a href="/calendrier-facture-electronique.html">Le calendrier complet selon la taille de votre entreprise</a></li>
+  <li><a href="/recevoir-factures-electroniques.html">Recevoir vos factures électroniques, pas à pas</a></li>
+  <li><a href="/annuaire-facturation-electronique.html">L'annuaire : vérifier que vos fournisseurs vous trouvent</a></li>
+  <li><a href="/e-reporting-clients-particuliers.html">Clients particuliers et étrangers : l'e-reporting</a></li>
+  <li><a href="/choisir-logiciel-facturation.html">Logiciel de facturation : 8 questions avant de choisir</a></li>
+  <li><a href="/factur-x.html">Factur-X expliqué simplement</a></li>
+</ul>
+
+<div class="offer-box">
+  <b>Accompagnement facture électronique</b>
+  <div class="price">149 €</div>
+  <p>1 h 30 en visioconférence avec un interlocuteur dédié : choix de votre plateforme, paramétrage de la réception, mise à jour de votre modèle de facture et plan d'action daté. Compte rendu écrit inclus.</p>
+  <a class="btn" href="/accompagnement.html">Découvrir l'accompagnement</a>
+  <p class="small">Paiement sécurisé par Stripe. Séance sous 10 jours ouvrés.</p>
+</div>
+
+<p class="small">Calendrier publié par l'administration fiscale sur <a href="https://www.impots.gouv.fr/facturation-electronique-et-plateformes-agreees" rel="noopener">impots.gouv.fr</a> : réception des factures électroniques pour toutes les entreprises depuis le 1er septembre 2026 ; émission au 1er septembre 2026 pour les grandes entreprises et ETI, et au 1er septembre 2027 pour les PME et micro-entreprises. Les dates peuvent évoluer : vérifiez-les sur le site de l'administration.</p>
+<script>
+const CONFIG = {"compareUrl": "", "helpUrl": "/accompagnement.html"};
+const EMIT = { micro: "2027-09-01", pme: "2027-09-01", eti: "2026-09-01" };
+const RECEIVE = "2026-09-01";
+const days = d => Math.ceil((new Date(d) - new Date()) / 864e5);
+if (days("2027-09-01") > 0) {
+  document.getElementById("stamp-days").textContent = `J-${days("2027-09-01")}`;
+  document.getElementById("stamp-label").textContent = "avant le 1er sept. 2027";
+} else {
+  document.getElementById("stamp-days").textContent = "En vigueur";
+  document.getElementById("stamp-label").textContent = "depuis le 1er sept. 2027";
+}
+
+function diagnose() {
+  const f = Object.fromEntries(new FormData(document.getElementById("quiz")));
+  const steps = [];
+  const add = (tag, cls, text) => steps.push(`<div class="step"><span class="tag ${cls}">${tag}</span><div>${text}</div></div>`);
+  const emit = EMIT[f.size], dEmit = days(emit);
+  if (f.pa !== "oui") add(days(RECEIVE) <= 0 ? "Maintenant" : "Bientôt", days(RECEIVE) <= 0 ? "now" : "soon",
+    "<b>Recevoir vos factures électroniques.</b> Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir les factures de ses fournisseurs via une plateforme agréée. Choisissez-en une (souvent incluse dans les logiciels de facturation) et vérifiez qu'elle figure sur la liste publiée par l'administration.");
+  else add("Fait", "info", "Réception : vous avez choisi une plateforme agréée. Vérifiez que votre entreprise est bien rattachée à l'annuaire.");
+  if (f.b2b === "oui") add(dEmit <= 0 ? "Maintenant" : `J-${dEmit}`, dEmit <= 0 ? "now" : "soon",
+    `<b>Émettre vos factures au format électronique</b> (Factur-X, UBL ou CII) pour vos clients professionnels en France à partir du ${new Date(emit).toLocaleDateString("fr-FR")}. Un PDF envoyé par e-mail ne suffira plus.`);
+  if (f.other === "oui") add(dEmit <= 0 ? "Maintenant" : `J-${dEmit}`, dEmit <= 0 ? "now" : "soon",
+    "<b>Transmettre des données de transaction (e-reporting)</b> pour les ventes aux particuliers et à l'international, selon votre situation et le même calendrier.");
+  if (f.tool === "manuel") add("Priorité", "now", "<b>Abandonner Word/Excel pour la facturation.</b> Ces outils ne produisent pas de factures électroniques structurées. Adoptez un logiciel relié à une plateforme agréée.");
+  if (f.tool === "logiciel") add("À vérifier", "soon", "<b>Demandez à votre éditeur</b> s'il est plateforme agréée ou partenaire d'une plateforme agréée, et à quelle date l'émission électronique sera active dans votre compte.");
+  if (f.tool === "comptable") add("À vérifier", "soon", "<b>Faites le point avec votre expert-comptable</b> : quelle plateforme, qui émet les factures, et comment vos clients vous transmettront les leurs.");
+  if (f.pa === "nsp") add("Info", "info", "Une <b>plateforme agréée</b> est un opérateur immatriculé par l'administration fiscale qui transmet les factures électroniques entre entreprises et les données utiles à l'administration. <a href=\"/plateforme-agreee.html\">En savoir plus</a>.");
+  add("Ensuite", "info", "Vérifiez les nouvelles mentions de vos factures (SIREN du client, adresse de livraison si différente, nature de l'opération : biens, services ou mixte).");
+  document.getElementById("steps").innerHTML = steps.join("");
+  document.getElementById("result").style.display = "block";
+  if (CONFIG.compareUrl) { document.getElementById("compare-link").href = CONFIG.compareUrl; document.getElementById("cta-compare").style.display = "block"; }
+  if (CONFIG.helpUrl && f.size !== "eti") { document.getElementById("help-link").href = CONFIG.helpUrl; document.getElementById("cta-help").style.display = "block"; }
+  document.getElementById("result").scrollIntoView({behavior: "smooth"});
+}
+</script>
+
+<section class="faq"><h2>Questions fréquentes</h2><details><summary>Suis-je concerné si je suis auto-entrepreneur sans TVA ?</summary><p>Oui. Les micro-entrepreneurs en franchise de TVA restent assujettis : ils doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026 et les émettre à partir du 1er septembre 2027 pour leurs clients professionnels en France.</p></details><details><summary>La réforme a-t-elle été suspendue ?</summary><p>Non, à ce jour. Une suspension pour les petites entreprises a été votée à l&#x27;Assemblée nationale le 3 novembre 2026, mais elle est tombée le lendemain avec le rejet de la partie recettes du budget. Le calendrier reste applicable tant qu&#x27;aucun texte n&#x27;est publié.</p></details><details><summary>Un PDF envoyé par e-mail reste-t-il valable ?</summary><p>Pas pour les factures entre entreprises établies en France à partir de votre date d&#x27;émission obligatoire : il faut une facture structurée (Factur-X, UBL ou CII) transmise via une plateforme agréée.</p></details><details><summary>Le diagnostic est-il vraiment gratuit ?</summary><p>Oui. Il ne demande ni inscription ni e-mail, et vos réponses ne quittent pas votre navigateur.</p></details></section>
+</main>
+<footer class="small"><div class="wrap"><div>
+<p>DémarchesPro est un site indépendant, sans lien avec l'administration fiscale. Contenu informatif, qui ne constitue pas un conseil juridique ou fiscal. Dernière mise à jour : 09/12/2026.</p>
+</div><p class="foot-links"><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/cgv.html">CGV</a></p>
+</div></footer>
+</body>
+</html>
