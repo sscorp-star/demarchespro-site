@@ -13,34 +13,42 @@
 <meta property="og:description" content="Êtes-vous prêt pour la facture électronique ? Diagnostic gratuit en 2 minutes : vos dates, vos obligations et votre plan d&#x27;action. Sans inscription.">
 <meta property="og:url" content="https://www.demarchespro.fr/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=d0f6813c12">
+<link rel="stylesheet" href="/style.css?v=16463b86ff">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Suis-je concerné si je suis auto-entrepreneur sans TVA ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les micro-entrepreneurs en franchise de TVA restent assujettis : ils doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026 et les émettre à partir du 1er septembre 2027 pour leurs clients professionnels en France."}}, {"@type": "Question", "name": "La réforme a-t-elle été suspendue ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, à ce jour. Une suspension pour les petites entreprises a été votée à l'Assemblée nationale le 3 novembre 2026, mais elle est tombée le lendemain avec le rejet de la partie recettes du budget. Le calendrier reste applicable tant qu'aucun texte n'est publié."}}, {"@type": "Question", "name": "Un PDF envoyé par e-mail reste-t-il valable ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas pour les factures entre entreprises établies en France à partir de votre date d'émission obligatoire : il faut une facture structurée (Factur-X, UBL ou CII) transmise via une plateforme agréée."}}, {"@type": "Question", "name": "Le diagnostic est-il vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il ne demande ni inscription ni e-mail, et vos réponses ne quittent pas votre navigateur."}}]}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 4h30l12 12v44H12z" fill="#3b2a8f"/><path d="M42 4v12h12" fill="#9c92dd"/><path d="M21 36l7 7 15-16" fill="none" stroke="#ffe873" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>DémarchesPro</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-9 50 50)" font-family="Bahnschrift, DIN Alternate, Arial Narrow, sans-serif" font-weight="700"><circle cx="50" cy="50" r="46" fill="none" stroke="#3b2a8f" stroke-width="3.4"/><circle cx="50" cy="50" r="31.5" fill="none" stroke="#3b2a8f" stroke-width="1.5"/><path id="tampon-cercle" d="M50 14.2a35.8 35.8 0 1 1 0 71.6a35.8 35.8 0 1 1 0-71.6" fill="none"/><text font-size="9" fill="#3b2a8f"><textPath href="#tampon-cercle" textLength="222" lengthAdjust="spacing">DÉMARCHESPRO • FACTURE ÉLECTRONIQUE •</textPath></text><rect x="28" y="51" width="45" height="14" rx="3" fill="#ffe873"/><text x="50" y="62" text-anchor="middle" font-size="30" fill="#261a63" letter-spacing="-.5">DP</text></g></svg>DémarchesPro</a>
 <nav aria-label="Navigation principale"><a href="/" aria-current="page">Diagnostic</a><a href="/facture-electronique-auto-entrepreneur.html">Auto-entrepreneurs</a><a href="/mentions-obligatoires-facture-electronique.html">Mentions</a><a href="/plateforme-agreee.html">Plateformes</a><a href="/report-facturation-electronique.html">Report ?</a><a href="/accompagnement.html" class="nav-offre">Accompagnement</a></nav></div></header>
 <main>
-<section class="hero">
-<div>
-<h1>Facture électronique&nbsp;: êtes-vous prêt&nbsp;?</h1>
+<section class="hero" id="hero">
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="hero-copy">
+<h1><span class="ln"><span>Facture électronique&nbsp;:</span></span> <span class="ln"><span>êtes-vous prêt&nbsp;?</span></span></h1>
 <p class="lead">Auto-entrepreneur, TPE ou PME : découvrez en 2 minutes ce que la réforme change pour vous, vos dates limites et les étapes à suivre.</p>
 <div class="hero-actions"><a class="btn" href="#quiz">Faire le diagnostic gratuit</a>
 <p class="small">Sans inscription. Vos réponses restent dans votre navigateur.</p></div>
 </div>
+<div class="scene" id="scene" title="Cliquez pour rejouer l'animation">
 <figure class="facture" aria-label="Exemple de facture conforme à la réforme, avec les nouvelles mentions surlignées">
 <div class="f-head"><b>Facture n° 2027-018</b><span>Exemple</span></div>
 <div class="f-grid">
 <div><span>Émetteur</span>Votre micro-entreprise<br>SIREN 123 456 789</div>
-<div><span>Client</span>Atelier Durand SARL<br><span class="mark">SIREN 987 654 321</span><span class="note">Nouvelle mention</span></div>
-<div><span>Nature de l'opération</span><span class="mark">Prestation de services</span><span class="note">Nouvelle mention</span></div>
-<div><span>Format</span><span class="mark">Factur-X (PDF + XML)</span><span class="note">Envoyée via une plateforme agréée</span></div>
+<div><span>Client</span>Atelier Durand SARL<br><span class="mark" style="--i:0">SIREN 987 654 321</span><span class="note">Nouvelle mention</span></div>
+<div><span>Nature de l'opération</span><span class="mark" style="--i:1">Prestation de services</span><span class="note">Nouvelle mention</span></div>
+<div><span>Format</span><span class="mark" style="--i:2">Factur-X (PDF + XML)</span><span class="note">Envoyée via une plateforme agréée</span></div>
 </div>
 <table class="f-lines"><tr><td>Création d'un site vitrine</td><td>1 200,00 €</td></tr>
 <tr><td>Maintenance, 3 mois</td><td>180,00 €</td></tr>
 <tr><td>Total à payer</td><td>1 380,00 €</td></tr></table>
 <p class="f-foot">TVA non applicable, art. 293 B du CGI</p>
-<div class="stamp" aria-live="polite"><b id="stamp-days">2027</b><span id="stamp-label">émission électronique</span></div>
+<div class="stamp" aria-live="polite"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="50" cy="50" r="35.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path id="stamp-ring" d="M50 9.5a40.5 40.5 0 1 1 0 81a40.5 40.5 0 1 1 0-81" fill="none"/><text font-size="7.6" font-weight="700" fill="currentColor"><textPath href="#stamp-ring" textLength="250" lengthAdjust="spacing">FACTURE ÉLECTRONIQUE • 1ER SEPT. 2027 •</textPath></text></svg><b id="stamp-days">2027</b><span id="stamp-label">émission électronique</span></div>
 </figure>
+<ul class="chips" aria-hidden="true">
+<li style="--i:0"><code>&lt;SIREN&gt;</code>987654321</li>
+<li style="--i:1"><code>&lt;Nature&gt;</code>Services</li>
+<li style="--i:2"><code>&lt;Format&gt;</code>Factur-X</li>
+</ul>
+</div>
 </section>
 
 <form class="card" id="quiz" onsubmit="event.preventDefault(); diagnose();">
@@ -77,13 +85,13 @@
 </div>
 
 <h2>Ce que la réforme change concrètement</h2>
-<div class="grid3">
+<div class="grid3" data-reveal>
   <div class="card"><b>Recevoir</b>Depuis le 1er septembre 2026, toutes les entreprises, même les micro-entreprises, doivent pouvoir recevoir des factures électroniques via une plateforme agréée.</div>
   <div class="card"><b>Émettre</b>Au 1er septembre 2027, les PME, TPE et micro-entreprises devront émettre leurs factures professionnelles au format électronique.</div>
   <div class="card"><b>Nouvelles mentions</b>SIREN du client, nature de l'opération, adresse de livraison si différente… Vos modèles de facture doivent évoluer. <a href="/mentions-obligatoires-facture-electronique.html">Voir la liste</a></div>
 </div>
 <h2>Guides pratiques</h2>
-<ul class="guides">
+<ul class="guides" data-reveal>
   <li><a href="/calendrier-facture-electronique.html">Le calendrier complet selon la taille de votre entreprise</a></li>
   <li><a href="/recevoir-factures-electroniques.html">Recevoir vos factures électroniques, pas à pas</a></li>
   <li><a href="/annuaire-facturation-electronique.html">L'annuaire : vérifier que vos fournisseurs vous trouvent</a></li>
@@ -92,7 +100,7 @@
   <li><a href="/factur-x.html">Factur-X expliqué simplement</a></li>
 </ul>
 
-<div class="offer-box">
+<div class="offer-box" data-reveal>
   <b>Accompagnement facture électronique</b>
   <div class="price">149 €</div>
   <p>1 h 30 en visioconférence avec un interlocuteur dédié : choix de votre plateforme, paramétrage de la réception, mise à jour de votre modèle de facture et plan d'action daté. Compte rendu écrit inclus.</p>
@@ -137,12 +145,36 @@ function diagnose() {
   if (CONFIG.helpUrl && f.size !== "eti") { document.getElementById("help-link").href = CONFIG.helpUrl; document.getElementById("cta-help").style.display = "block"; }
   document.getElementById("result").scrollIntoView({behavior: "smooth"});
 }
+// ---- Animation d'accueil (une séquence au chargement, rejouable au clic) et apparitions au défilement ----
+(() => {
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.getElementById("hero"), scene = document.getElementById("scene");
+  document.documentElement.classList.add("js");
+  if (calme) { hero.classList.add("play"); document.querySelectorAll("[data-reveal]").forEach(e => e.classList.add("in")); return; }
+  hero.classList.add("intro");
+  const play = () => { hero.classList.remove("play"); void hero.offsetWidth; hero.classList.add("play"); };
+  // la séquence démarre quand la facture est visible (sur mobile, elle est sous le titre)
+  const start = new IntersectionObserver(es => { if (es[0].isIntersecting) { play(); start.disconnect(); } }, { threshold: .35 });
+  start.observe(scene);
+  scene.addEventListener("click", play);
+  if (matchMedia("(pointer: fine)").matches) {
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect();
+      scene.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 10 + "deg");
+      scene.style.setProperty("--rx", ((e.clientY - r.top) / r.height - .5) * -8 + "deg");
+    });
+    hero.addEventListener("pointerleave", () => { scene.style.setProperty("--rx", "0deg"); scene.style.setProperty("--ry", "0deg"); });
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+    { rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll("[data-reveal], main > h2").forEach(e => io.observe(e));
+})();
 </script>
 
 <section class="faq"><h2>Questions fréquentes</h2><details><summary>Suis-je concerné si je suis auto-entrepreneur sans TVA ?</summary><p>Oui. Les micro-entrepreneurs en franchise de TVA restent assujettis : ils doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026 et les émettre à partir du 1er septembre 2027 pour leurs clients professionnels en France.</p></details><details><summary>La réforme a-t-elle été suspendue ?</summary><p>Non, à ce jour. Une suspension pour les petites entreprises a été votée à l&#x27;Assemblée nationale le 3 novembre 2026, mais elle est tombée le lendemain avec le rejet de la partie recettes du budget. Le calendrier reste applicable tant qu&#x27;aucun texte n&#x27;est publié.</p></details><details><summary>Un PDF envoyé par e-mail reste-t-il valable ?</summary><p>Pas pour les factures entre entreprises établies en France à partir de votre date d&#x27;émission obligatoire : il faut une facture structurée (Factur-X, UBL ou CII) transmise via une plateforme agréée.</p></details><details><summary>Le diagnostic est-il vraiment gratuit ?</summary><p>Oui. Il ne demande ni inscription ni e-mail, et vos réponses ne quittent pas votre navigateur.</p></details></section>
 </main>
 <footer class="small"><div class="wrap"><div>
-<p>DémarchesPro est un site indépendant, sans lien avec l'administration fiscale. Contenu informatif, qui ne constitue pas un conseil juridique ou fiscal. Dernière mise à jour : 09/12/2026.</p>
+<p>DémarchesPro est un site indépendant, sans lien avec l'administration fiscale. Contenu informatif, qui ne constitue pas un conseil juridique ou fiscal. Dernière mise à jour : 10/12/2026.</p>
 </div><p class="foot-links"><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/cgv.html">CGV</a></p>
 </div></footer>
 </body>
