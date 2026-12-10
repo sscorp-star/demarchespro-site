@@ -267,3 +267,95 @@ footer p { margin: 0 0 .6rem; max-width: 46rem }
 @media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important } }
+
+/* ---------- Services : le dossier qui se construit au défilement ---------- */
+.svc-intro { padding-bottom: 1rem }
+.svc-intro h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); font-stretch: 80%; line-height: .98; max-width: 14ch }
+main > .story { max-width: none }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 4vw, 4rem); margin: 1rem 0 4rem }
+.story-steps { list-style: none; margin: 0; padding: 0; counter-reset: none }
+.panel { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 1rem 0;
+  transition: opacity .5s ease }
+.panel .n { font: 700 4.5rem/1 var(--din); font-stretch: 75%; color: var(--encre); opacity: .18 }
+.panel h2 { margin: .2rem 0 .7rem; font-size: clamp(1.7rem, 3vw, 2.4rem); font-stretch: 85% }
+.panel p { max-width: 32rem; color: #3c3d4c }
+.panel a { font: 600 1rem var(--din); width: fit-content }
+.js .panel { opacity: .28 } .js .panel.on { opacity: 1 } .js .panel.on .n { opacity: 1; color: var(--encre) }
+
+.stage { position: sticky; top: 11vh; height: 78vh; display: grid; place-items: center; --p: 0 }
+.desk { position: relative; width: min(100%, 34rem); aspect-ratio: 1 / 1.08 }
+.obj { position: absolute; transition: opacity .6s ease, transform .8s cubic-bezier(.2, .9, .25, 1.15), box-shadow .5s ease, filter .5s ease;
+  transform: rotate(var(--r, 0deg)) }
+.folder { left: 2%; top: 8%; width: 96%; height: 90%; --r: -1deg; border-radius: 6px 6px 10px 10px;
+  background: linear-gradient(160deg, #ecebf8, #d9d6f3); box-shadow: 0 30px 60px -30px rgba(38, 26, 99, .45) }
+.folder::before { content: ""; position: absolute; left: 6%; top: -5.5%; width: 34%; height: 7%; border-radius: 6px 6px 0 0; background: #d9d6f3 }
+.folder span { position: absolute; left: 7%; top: -4.4%; font: 600 .8rem var(--din); color: var(--encre); letter-spacing: .02em }
+.sheet { background: #fff; border-radius: 3px; padding: 4% 5%; box-shadow: 0 12px 24px -14px rgba(27, 26, 38, .45); font-family: var(--din); overflow: hidden }
+.sheet small { display: block; color: var(--gris); font-size: .72rem }
+.sheet b { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--carbone); font-stretch: 80% }
+.sheet i { font-style: normal; font-size: .82rem; color: var(--gris); font-variant-numeric: tabular-nums }
+.ok { position: absolute; right: 6%; bottom: 10%; font: 700 .72rem var(--din); font-style: normal; color: var(--vert); border: 2px solid currentColor;
+  padding: .15rem .45rem; border-radius: 3px; transform: rotate(-8deg) scale(1.6); opacity: 0; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1) .35s, opacity .3s ease .35s }
+.siret { left: 8%; top: 15%; width: 46%; height: 28%; --r: -5deg }
+.tabs { left: 56%; top: 13%; width: 38%; display: flex; gap: 4%; --r: 2deg }
+.tabs span { flex: 1; text-align: center; font: 600 .78rem/2.1 var(--din); background: #fff; border-radius: 4px 4px 0 0; color: var(--gris);
+  box-shadow: 0 6px 12px -8px rgba(27, 26, 38, .4); transition: background .4s ease .3s, color .4s ease .3s, transform .4s ease .3s }
+.urssaf { left: 55%; top: 25%; width: 39%; height: 32%; --r: 3deg }
+.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7%; margin-top: 8% }
+.months i { aspect-ratio: 1; border-radius: 3px; background: var(--encre-pale); transition: background .3s ease; transition-delay: calc(var(--k) * 70ms + .3s) }
+.gauge { left: 8%; top: 48%; width: 42%; height: 18%; --r: -2deg; background: #fff; border-radius: 4px; padding: 3% 5%; box-shadow: 0 12px 24px -14px rgba(27, 26, 38, .45) }
+.gauge small { display: block; font: .72rem var(--din); color: var(--gris) }
+.track { position: relative; height: 34%; margin-top: 6%; background: var(--encre-pale); border-radius: 3px }
+.fill { position: absolute; inset: 0 auto 0 0; width: 8%; background: var(--encre); border-radius: 3px; transition: width 1.2s cubic-bezier(.3, 0, .2, 1) .3s }
+.seuil { position: absolute; left: 82%; top: -40%; bottom: -40%; border-left: 2px dashed var(--rouge) }
+.seuil span { position: absolute; left: 4px; top: -1.2rem; white-space: nowrap; font: 600 .66rem var(--din); color: var(--rouge) }
+.cfe { left: 60%; top: 60%; width: 33%; height: 21%; --r: -3deg }
+.shield { left: 46%; top: 63%; width: 13%; --r: 6deg; text-align: center; font: 700 .72rem var(--din); color: var(--encre) }
+.shield svg { width: 100%; display: block; filter: drop-shadow(0 10px 12px rgba(38, 26, 99, .35)) }
+.invoice { left: 8%; top: 70%; width: 35%; height: 24%; --r: 2deg }
+.invoice .l { display: block; height: 7%; margin: 6% 0 0; background: var(--reglure); border-radius: 2px; width: 80% }
+.invoice .l.short { width: 55% } .invoice .l.hl { width: 62%; background: var(--surligneur) }
+.bits { display: none; position: absolute; left: 105%; top: 18%; display: grid; gap: .3rem }
+.bits i { font: 600 .62rem ui-monospace, Consolas, monospace; color: var(--encre); background: #fff; padding: .15rem .35rem; border-radius: 3px;
+  box-shadow: 0 6px 10px -8px rgba(27, 26, 38, .5); opacity: 0; transform: translateX(-2rem); transition: opacity .4s ease, transform .6s cubic-bezier(.2, 1.3, .4, 1) }
+.seal { left: 66%; top: 74%; width: 27%; --r: -12deg }
+.seal svg { width: 100%; display: block; filter: drop-shadow(0 8px 10px rgba(38, 26, 99, .3)) }
+.progress { position: absolute; left: 10%; right: 10%; bottom: 0; height: 3px; background: var(--reglure); border-radius: 2px; overflow: hidden }
+.progress i { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--encre) }
+
+/* Avant son étape, chaque pièce attend hors du dossier ; elle s'y pose quand on arrive à son étape. */
+.js .stage .obj:not(.folder) { opacity: 0; transform: translate(40px, 70px) rotate(calc(var(--r, 0deg) + 14deg)) scale(.85) }
+.js .stage .seal { transform: rotate(-40deg) scale(2.2) }
+.js .stage[data-step="1"] .siret, .js .stage[data-step="2"] .siret, .js .stage[data-step="3"] .siret, .js .stage[data-step="4"] .siret, .js .stage[data-step="5"] .siret, .js .stage[data-step="6"] .siret, .js .stage[data-step="7"] .siret,
+.js .stage[data-step="2"] .tabs, .js .stage[data-step="3"] .tabs, .js .stage[data-step="4"] .tabs, .js .stage[data-step="5"] .tabs, .js .stage[data-step="6"] .tabs, .js .stage[data-step="7"] .tabs,
+.js .stage[data-step="3"] .urssaf, .js .stage[data-step="4"] .urssaf, .js .stage[data-step="5"] .urssaf, .js .stage[data-step="6"] .urssaf, .js .stage[data-step="7"] .urssaf,
+.js .stage[data-step="4"] .gauge, .js .stage[data-step="5"] .gauge, .js .stage[data-step="6"] .gauge, .js .stage[data-step="7"] .gauge,
+.js .stage[data-step="5"] .cfe, .js .stage[data-step="6"] .cfe, .js .stage[data-step="7"] .cfe,
+.js .stage[data-step="6"] .shield, .js .stage[data-step="7"] .shield,
+.js .stage[data-step="7"] .invoice,
+.js .stage[data-step="7"] .seal { opacity: 1; transform: rotate(var(--r, 0deg)) }
+.js .stage[data-step="1"] .siret,
+.js .stage[data-step="2"] .tabs,
+.js .stage[data-step="3"] .urssaf,
+.js .stage[data-step="4"] .gauge,
+.js .stage[data-step="5"] .cfe,
+.js .stage[data-step="6"] .shield,
+.js .stage[data-step="7"] .invoice,
+.js .stage[data-step="7"] .seal { transform: rotate(var(--r, 0deg)) scale(1.07); z-index: 3; box-shadow: 0 26px 40px -18px rgba(38, 26, 99, .55) }
+.js .stage[data-step] .seal { transition: opacity .3s ease, transform .5s cubic-bezier(.3, 1.5, .5, 1) }
+.js .stage[data-step="1"] .siret .ok, .js .stage[data-step="2"] .siret .ok, .js .stage[data-step="3"] .siret .ok, .js .stage[data-step="4"] .siret .ok, .js .stage[data-step="5"] .siret .ok, .js .stage[data-step="6"] .siret .ok, .js .stage[data-step="7"] .siret .ok { opacity: 1; transform: rotate(-8deg) scale(1) }
+.js .stage[data-step="2"] .tabs span:first-child, .js .stage[data-step="3"] .tabs span:first-child, .js .stage[data-step="4"] .tabs span:first-child, .js .stage[data-step="5"] .tabs span:first-child, .js .stage[data-step="6"] .tabs span:first-child, .js .stage[data-step="7"] .tabs span:first-child { background: var(--surligneur); color: var(--carbone); transform: translateY(-4px) }
+.js .stage[data-step="3"] .months i, .js .stage[data-step="4"] .months i, .js .stage[data-step="5"] .months i, .js .stage[data-step="6"] .months i, .js .stage[data-step="7"] .months i { background: var(--encre) }
+.js .stage[data-step="4"] .fill, .js .stage[data-step="5"] .fill, .js .stage[data-step="6"] .fill, .js .stage[data-step="7"] .fill { width: 70% }
+.js .stage[data-step="5"] .cfe .ok, .js .stage[data-step="6"] .cfe .ok, .js .stage[data-step="7"] .cfe .ok { opacity: 1; transform: rotate(-8deg) scale(1) }
+.js .stage[data-step="7"] .bits i { opacity: 1; transform: none }
+.bits i:nth-child(2) { transition-delay: .15s } .bits i:nth-child(3) { transition-delay: .3s }
+.stage:not([data-step]) .ok, .calme .ok, .calme .bits i { opacity: 1; transform: rotate(-8deg) }
+
+@media (max-width: 900px) {
+  .story { grid-template-columns: 1fr; gap: 0 }
+  .stage { order: -1; top: 0; height: 50vh; z-index: 2; background: linear-gradient(var(--papier) 88%, transparent); padding: .5rem 0 1rem }
+  .desk { width: auto; height: 100%; aspect-ratio: 1 / 1.08 }
+  .panel { min-height: 62vh; justify-content: flex-start; padding-top: 8vh }
+  .bits { display: none }
+}
