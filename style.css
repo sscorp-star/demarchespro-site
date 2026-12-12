@@ -423,3 +423,8 @@ main > .story { max-width: none }
 @media (max-width: 900px) { .maq-grille { grid-template-columns: 1fr; max-width: 24rem } }
 .maq-lien { display: inline-block; margin-top: .35rem; font: 600 .9rem var(--din); color: var(--encre) }
 .maq-lien::after { content: " ↗" }
+
+/* Captures réelles des sites de démo */
+.ecran.capture { aspect-ratio: 16 / 10; display: block; background: #fff }
+.ecran.capture img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .6s ease }
+.ecran.capture:hover img { transform: scale(1.03) }
