@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maison Pétrin — maquette d'exemple</title>
+<meta name="description" content="Maquette d'exemple réalisée par DémarchesPro : site d'une boulangerie fictive.">
+<style>
+:root{
+  --kraft:#d8bf98;
+  --kraft-2:#cfb38a;
+  --paper:#f3e9d8;
+  --flour:#fbf7ef;
+  --crust:#7a3f1d;
+  --crust-2:#9b5a2c;
+  --char:#1f1712;
+  --char-2:#2c211a;
+  --ember:#e2622b;
+  --ember-2:#f39a4a;
+  --ink:#2a1d15;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --display:Georgia,"Times New Roman",serif;
+  --cond:Bahnschrift,"DIN Alternate","Arial Narrow","Segoe UI",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --banner-h:44px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:18px;line-height:1.6;
+  padding-bottom:var(--banner-h);overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--char);color:var(--flour);padding:10px 16px;border-radius:6px;text-decoration:none;font-family:var(--cond);transition:top .2s}
+.skip:focus{top:12px}
+
+/* Grain / texture papier */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Bandeau maquette ---------- */
+.demo-banner{
+  position:fixed;left:0;right:0;bottom:0;z-index:150;min-height:var(--banner-h);
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  padding:8px 14px;background:rgba(31,23,18,.94);color:#f3e9d8;
+  font-family:var(--cond);font-size:13px;letter-spacing:.02em;text-align:center;
+  border-top:1px solid rgba(226,98,43,.5);backdrop-filter:blur(6px);
+}
+.demo-banner a{color:var(--ember-2);font-weight:600;text-underline-offset:3px}
+.demo-banner a:hover{color:#fff}
+
+/* ---------- Rideau d'intro ---------- */
+.intro{
+  position:fixed;inset:0;z-index:140;background:var(--char);display:grid;place-items:center;
+  color:var(--flour);pointer-events:none;
+}
+.intro__glow{position:absolute;left:50%;top:58%;width:60vmin;height:60vmin;transform:translate(-50%,-50%) scale(.2);
+  background:radial-gradient(circle,rgba(243,154,74,.9),rgba(226,98,43,.35) 40%,transparent 70%);border-radius:50%;filter:blur(8px);opacity:0}
+.intro__txt{position:relative;font-family:var(--cond);text-transform:uppercase;letter-spacing:.4em;font-size:12px;opacity:0}
+.intro__arch{position:absolute;left:50%;top:50%;width:min(340px,70vw);transform:translate(-50%,-48%)}
+.intro__arch path{fill:none;stroke:var(--ember-2);stroke-width:2;stroke-dasharray:900;stroke-dashoffset:900}
+body.is-loading .intro__glow{animation:glow 1.3s .2s var(--ease) forwards}
+body.is-loading .intro__arch path{animation:draw 1.1s .1s var(--ease) forwards}
+body.is-loading .intro__txt{animation:fadeIn .6s .5s forwards}
+body.is-ready .intro{animation:introOut 1s var(--ease-out) forwards}
+@keyframes glow{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes introOut{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(16px,4vw,48px);transition:background .4s,box-shadow .4s,padding .4s;
+}
+.nav.is-scrolled{background:rgba(243,233,216,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(42,29,21,.12);padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:22px;font-style:italic;color:var(--char)}
+.logo svg{width:36px;height:36px}
+.nav__links{display:flex;gap:clamp(12px,2.4vw,32px);align-items:center;list-style:none;margin:0;padding:0}
+.nav__links a{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:13px;text-decoration:none;position:relative;padding:4px 0}
+.nav__links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav__links a:not(.btn):hover::after,.nav__links a:not(.btn):focus-visible::after{transform:scaleX(1);transform-origin:left}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative;color:var(--char)}
+.menu-btn span{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}
+.menu-btn span:nth-child(1){top:15px}.menu-btn span:nth-child(2){top:21px}.menu-btn span:nth-child(3){top:27px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- Boutons ---------- */
+.btn{
+  --bg:var(--char);--fg:var(--flour);
+  display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;
+  background:var(--bg);color:var(--fg);padding:14px 22px;border-radius:999px;position:relative;overflow:hidden;isolation:isolate;
+  transition:transform .35s var(--ease),box-shadow .35s;
+}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ember);z-index:-1;transform:translateY(101%);border-radius:inherit;transition:transform .45s var(--ease)}
+.btn:hover::before,.btn:focus-visible::before{transform:translateY(0)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(122,63,29,.7)}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn--ghost{--bg:transparent;--fg:var(--char);box-shadow:inset 0 0 0 1.5px var(--char)}
+.btn--ghost:hover{--fg:var(--flour)}
+.btn--sm{padding:10px 16px;font-size:12px}
+
+/* ---------- Héros ---------- */
+.hero{
+  position:relative;min-height:100svh;padding:110px clamp(16px,4vw,48px) 60px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,60px);align-items:center;
+  background:
+    radial-gradient(120% 80% at 85% 20%,rgba(255,255,255,.45),transparent 60%),
+    linear-gradient(180deg,var(--paper),var(--kraft) 140%);
+  overflow:hidden;
+}
+.hero__kicker{font-family:var(--cond);text-transform:uppercase;letter-spacing:.32em;font-size:12px;color:var(--crust);display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.hero__kicker::before{content:"";width:40px;height:1.5px;background:currentColor}
+.hero h1{
+  font-family:var(--display);font-weight:400;margin:0;line-height:.86;letter-spacing:-.035em;color:var(--char);
+  font-size:clamp(64px,13vw,200px);
+}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line > span{display:inline-block}
+.hero h1 em{font-style:italic;color:var(--crust)}
+.hero h1 .wd{display:inline-block;white-space:nowrap}
+.hero h1 .char{display:inline-block;transform:translateY(110%) rotate(6deg);opacity:0}
+body.is-ready .hero h1 .char{animation:charUp .9s var(--ease-out) forwards;animation-delay:calc(.55s + var(--i) * 45ms)}
+@keyframes charUp{to{transform:none;opacity:1}}
+.hero__lead{max-width:34ch;font-size:clamp(18px,1.6vw,22px);margin:26px 0 30px;color:var(--char-2)}
+.hero__cta{display:flex;gap:14px;flex-wrap:wrap}
+.fade-up{opacity:0;transform:translateY(24px)}
+body.is-ready .fade-up{animation:fadeUp .9s var(--ease-out) forwards;animation-delay:var(--d,1s)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+.hero__visual{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:4/5}
+.hero__frame{
+  position:absolute;inset:0;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--char);
+  box-shadow:0 40px 80px -40px rgba(31,23,18,.8);clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px);
+}
+body.is-ready .hero__frame{animation:archIn 1.3s .45s var(--ease-out) forwards}
+@keyframes archIn{to{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}}
+.hero__frame img{width:100%;height:115%;object-fit:cover;transform:scale(1.15);transition:transform 1.6s var(--ease-out)}
+body.is-ready .hero__frame img{transform:scale(1.02)}
+.hero__frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(31,23,18,.55));pointer-events:none}
+.stamp{
+  position:absolute;width:132px;height:132px;left:-34px;bottom:12%;z-index:2;color:var(--char);
+  opacity:0;transform:scale(.4) rotate(-40deg);
+}
+body.is-ready .stamp{animation:stampIn .8s 1.5s var(--ease-out) forwards}
+@keyframes stampIn{to{opacity:1;transform:none}}
+.stamp__ring{animation:spin 22s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stamp text{font-family:var(--cond);font-size:10.6px;letter-spacing:.32em;text-transform:uppercase;fill:currentColor}
+.hero__chip{
+  position:absolute;right:-8px;top:14%;z-index:2;background:var(--flour);border-radius:14px;padding:12px 16px;
+  font-family:var(--cond);font-size:13px;box-shadow:0 18px 40px -20px rgba(31,23,18,.6);
+  display:flex;align-items:center;gap:10px;opacity:0;transform:translateX(20px);
+}
+body.is-ready .hero__chip{animation:fadeUp .8s 1.7s var(--ease-out) forwards}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 0 rgba(226,98,43,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(226,98,43,0)}100%{box-shadow:0 0 0 0 rgba(226,98,43,0)}}
+.hero__chip b{display:block;font-size:15px;letter-spacing:.02em}
+.hero__wheat{position:absolute;right:-60px;bottom:-60px;width:360px;opacity:.12;color:var(--crust);pointer-events:none}
+.hero__scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:var(--cond);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--crust);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero__scroll i{width:1.5px;height:40px;background:linear-gradient(var(--crust),transparent);animation:drip 2s infinite var(--ease)}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#flour{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero > *:not(#flour):not(.hero__wheat){position:relative;z-index:2}
+.hero > .hero__scroll{position:absolute}
+
+/* ---------- Bandeau défilant ---------- */
+.ticker{background:var(--char);color:var(--paper);overflow:hidden;padding:18px 0;transform:rotate(-1.6deg) scale(1.04);margin:-10px 0 0;position:relative;z-index:3}
+.ticker__track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker span{font-family:var(--display);font-style:italic;font-size:clamp(26px,4vw,46px);white-space:nowrap;padding:0 26px;display:flex;align-items:center;gap:52px}
+.ticker span::after{content:"";width:18px;height:18px;background:var(--ember);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.sec-pad{padding:clamp(80px,12vw,150px) 0}
+.eyebrow{font-family:var(--cond);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--crust);display:inline-flex;align-items:center;gap:10px;margin:0 0 16px}
+.eyebrow b{font-weight:600;color:var(--ember)}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(42px,6.4vw,92px);line-height:.95;letter-spacing:-.03em;margin:0;color:var(--char)}
+.h2 em{font-style:italic;color:var(--crust)}
+
+/* Révélations */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w > span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease-out);transition-delay:calc(var(--i) * 60ms)}
+.split.in .w > span{transform:none}
+
+/* Manifeste */
+.manifesto{background:var(--paper)}
+.manifesto__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.manifesto p.big{font-size:clamp(22px,2.4vw,30px);line-height:1.4;margin:0;color:var(--char-2)}
+.manifesto p.big::first-letter{font-family:var(--display);font-size:3.4em;float:left;line-height:.8;margin:.06em .1em 0 0;color:var(--crust);font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(50px,8vw,90px);border-top:1.5px solid var(--char)}
+.fact{padding:26px 20px 0 0}
+.fact + .fact{padding-left:20px;border-left:1px solid rgba(42,29,21,.25)}
+.fact__n{font-family:var(--display);font-size:clamp(52px,7vw,96px);line-height:1;color:var(--char);letter-spacing:-.04em}
+.fact__n sup{font-size:.36em;color:var(--ember);vertical-align:top;margin-left:4px;letter-spacing:0}
+.fact__l{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--crust);margin-top:8px}
+.score-line{display:block;width:100%;height:60px;margin-top:50px;color:var(--crust)}
+.score-line path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2.2s var(--ease-out)}
+.score-line.in path{stroke-dashoffset:0}
+
+/* ---------- Carte / produits ---------- */
+.menu{background:var(--kraft);
+  background-image:
+    repeating-linear-gradient(92deg,rgba(122,63,29,.05) 0 2px,transparent 2px 7px),
+    radial-gradient(80% 60% at 10% 0%,rgba(255,255,255,.3),transparent);
+}
+.menu__head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.tabs{display:flex;gap:6px;background:rgba(31,23,18,.08);padding:6px;border-radius:999px;position:relative}
+.tab{position:relative;z-index:1;background:none;border:0;cursor:pointer;font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;padding:11px 18px;border-radius:999px;color:var(--char);transition:color .35s}
+.tab[aria-selected="true"]{color:var(--flour)}
+.tabs__pill{position:absolute;top:6px;bottom:6px;left:0;width:0;background:var(--char);border-radius:999px;transition:transform .5s var(--ease),width .5s var(--ease)}
+.panel{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:clamp(24px,5vw,70px);align-items:start}
+.panel[hidden]{display:none}
+.panel.anim .panel__img,.panel.anim .item{animation:fadeUp .7s var(--ease-out) both}
+.panel.anim .item{animation-delay:calc(var(--i) * 70ms)}
+.panel__img{position:sticky;top:100px;width:100%;max-width:400px;border-radius:18px;overflow:hidden;background:var(--char);box-shadow:0 30px 60px -30px rgba(31,23,18,.7);transform:rotate(-2deg)}
+.panel__img img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.panel__img:hover img{transform:scale(1.06)}
+.panel__img figcaption{position:absolute;left:14px;bottom:14px;background:var(--flour);font-family:var(--cond);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:22px 6px;border-bottom:1px dashed rgba(42,29,21,.4);position:relative;cursor:default;transition:padding .4s var(--ease)}
+.item::before{content:"";position:absolute;inset:0;background:var(--flour);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease);z-index:0;border-radius:10px}
+.item:hover::before{transform:scaleY(1)}
+.item:hover{padding-left:18px;padding-right:18px}
+.item > *{position:relative;z-index:1}
+.item h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.1;color:var(--char)}
+.item p{margin:0;grid-column:1;font-size:16px;color:var(--char-2);opacity:.85}
+.price{grid-row:1 / span 2;grid-column:2;align-self:center;font-family:var(--cond);font-weight:600;font-size:clamp(18px,2vw,22px);letter-spacing:.04em;white-space:nowrap;
+  display:inline-grid;place-items:center;min-width:86px;height:46px;padding:0 14px;border:1.5px solid var(--char);border-radius:999px;transition:background .35s,color .35s,transform .45s var(--ease)}
+.item:hover .price{background:var(--char);color:var(--flour);transform:rotate(-6deg)}
+.tag{display:inline-block;font-family:var(--cond);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--ember);color:#fff;padding:3px 8px;border-radius:4px;vertical-align:middle;margin-left:8px;position:relative;top:-3px}
+
+/* ---------- Savoir-faire / four ---------- */
+.craft{background:var(--char);color:var(--paper);overflow:hidden}
+.craft .h2{color:var(--flour)}
+.craft .h2 em{color:var(--ember-2)}
+.craft .eyebrow{color:var(--ember-2)}
+.craft__top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.craft__photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-width:640px}
+.craft__photo img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.craft__photo::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 100%,rgba(226,98,43,.35),transparent 70%);mix-blend-mode:screen;animation:flicker 3.2s infinite}
+@keyframes flicker{0%,100%{opacity:.8}30%{opacity:1}55%{opacity:.65}75%{opacity:.95}}
+.craft__intro{font-size:clamp(18px,1.6vw,21px);color:rgba(243,233,216,.82);max-width:46ch;margin:22px 0 0}
+.steps{list-style:none;margin:clamp(60px,9vw,110px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:34px;height:1.5px;background:rgba(243,233,216,.18)}
+.steps::after{content:"";position:absolute;left:0;top:34px;height:1.5px;width:100%;background:linear-gradient(90deg,var(--ember-2),var(--ember));transform:scaleX(0);transform-origin:left;transition:transform 2.4s var(--ease-out)}
+.steps.in::after{transform:scaleX(1)}
+.step{padding:0 20px 0 0;counter-increment:s}
+.step__ic{position:relative;z-index:1;width:68px;height:68px;border-radius:50%;background:var(--char-2);display:grid;place-items:center;border:1.5px solid rgba(243,233,216,.25);position:relative;transition:background .4s,border-color .4s,transform .5s var(--ease)}
+.step__ic svg{width:32px;height:32px;color:var(--ember-2)}
+.step:hover .step__ic{background:var(--ember);border-color:var(--ember);transform:translateY(-6px) rotate(-8deg)}
+.step:hover .step__ic svg{color:#fff}
+.step__t{font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--ember-2);margin:22px 0 6px}
+.step__t::before{content:counter(s,decimal-leading-zero) " — "}
+.step h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,32px);margin:0 0 8px;color:var(--flour)}
+.step p{margin:0;font-size:16px;color:rgba(243,233,216,.72);max-width:28ch}
+
+/* Thermomètre four */
+.oven{margin-top:clamp(60px,9vw,110px);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,50px);align-items:center;background:rgba(243,233,216,.04);border:1px solid rgba(243,233,216,.12);border-radius:22px;padding:clamp(22px,4vw,40px)}
+.oven__temp{font-family:var(--display);font-size:clamp(64px,10vw,140px);line-height:.9;letter-spacing:-.04em;color:var(--flour);font-variant-numeric:tabular-nums}
+.oven__temp small{font-size:.35em;color:var(--ember-2);letter-spacing:0}
+.oven__meta{font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:rgba(243,233,216,.6)}
+.heat{height:12px;border-radius:999px;background:rgba(243,233,216,.1);overflow:hidden;margin:16px 0 12px}
+.heat i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#f6d08b,var(--ember-2),var(--ember),#b8341a);transition:width 2.6s var(--ease-out)}
+.oven p{margin:0;color:rgba(243,233,216,.78);font-size:16px}
+
+/* ---------- Galerie bento ---------- */
+.gallery{background:var(--paper)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:50px}
+.tile{border-radius:20px;overflow:hidden;position:relative;background:var(--kraft)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out),filter .6s}
+.tile:hover img{transform:scale(1.07)}
+.tile--a{grid-column:span 4;max-width:400px;aspect-ratio:3/4}
+.tile--b{grid-column:span 4;max-width:400px;aspect-ratio:3/4;margin-top:70px}
+.tile--c{grid-column:span 4;background:var(--crust);color:var(--flour);padding:30px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;max-width:400px}
+.tile--c q{font-family:var(--display);font-style:italic;font-size:clamp(26px,2.6vw,36px);line-height:1.12;quotes:"« " " »"}
+.tile--c span{font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:12px;opacity:.8}
+.tile__label{position:absolute;left:14px;top:14px;background:rgba(251,247,239,.92);font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:11px;padding:6px 10px;border-radius:999px}
+
+/* ---------- Réservation ---------- */
+.order{background:var(--kraft);
+  background-image:repeating-linear-gradient(0deg,rgba(122,63,29,.06) 0 1px,transparent 1px 34px)}
+.order__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.order__intro{font-size:clamp(18px,1.6vw,21px);max-width:42ch;color:var(--char-2);margin:22px 0 0}
+.order__how{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.order__how li{display:flex;gap:14px;align-items:baseline;font-size:17px}
+.order__how b{font-family:var(--cond);color:var(--ember);font-size:14px;letter-spacing:.1em}
+.ticket{
+  background:var(--flour);border-radius:6px;padding:30px clamp(20px,3vw,34px) 34px;position:relative;
+  box-shadow:0 30px 60px -30px rgba(31,23,18,.6);transform:rotate(1.2deg);transition:transform .6s var(--ease);
+  -webkit-mask:radial-gradient(circle 9px at 50% 100%,transparent 98%,#000) 0 0/22px 100% repeat-x;
+          mask:radial-gradient(circle 9px at 50% 100%,transparent 98%,#000) 0 0/22px 100% repeat-x;
+  padding-bottom:44px;
+}
+.ticket:hover{transform:rotate(0)}
+.ticket__head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed rgba(42,29,21,.3);padding-bottom:14px;margin-bottom:6px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;font-size:12px}
+.ticket__head strong{font-family:var(--display);font-style:italic;font-size:26px;text-transform:none;letter-spacing:0;color:var(--crust)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px dotted rgba(42,29,21,.3)}
+.row__n{font-size:17px}
+.row__n small{display:block;font-family:var(--cond);font-size:12px;color:var(--crust);letter-spacing:.06em}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--char);background:transparent;cursor:pointer;font-size:18px;line-height:1;color:var(--char);display:grid;place-items:center;transition:background .25s,color .25s,transform .25s var(--ease)}
+.qty button:hover{background:var(--char);color:var(--flour)}
+.qty button:active{transform:scale(.88)}
+.qty output{min-width:26px;text-align:center;font-family:var(--cond);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.qty output.bump{animation:bump .35s var(--ease)}
+@keyframes bump{50%{transform:scale(1.5);color:var(--ember)}}
+.row__p{font-family:var(--cond);font-size:15px;min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+.ticket__total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 22px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:13px}
+.ticket__total strong{font-family:var(--display);font-size:40px;letter-spacing:-.02em;text-transform:none;font-variant-numeric:tabular-nums}
+.ticket .btn{width:100%;justify-content:center}
+.ticket__note{font-family:var(--cond);font-size:12px;color:var(--crust);text-align:center;margin:12px 0 0;letter-spacing:.04em}
+
+/* ---------- Infos pratiques ---------- */
+.info{background:var(--paper)}
+.info__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);margin-top:50px}
+.hours{width:100%;border-collapse:collapse;font-size:18px}
+.hours caption{text-align:left;font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--crust);padding-bottom:10px}
+.hours th,.hours td{padding:15px 4px;border-bottom:1px solid rgba(42,29,21,.18);text-align:left;font-weight:400}
+.hours th{font-family:var(--display);font-style:italic;font-size:22px}
+.hours td{text-align:right;font-family:var(--cond);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{color:var(--crust)}
+.hours tr.today th::after{content:"aujourd'hui";font-family:var(--cond);font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--ember);color:#fff;padding:3px 7px;border-radius:4px;margin-left:10px;vertical-align:middle}
+.hours tr.closed td{opacity:.55}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--cond);font-size:14px;letter-spacing:.06em;background:var(--flour);padding:10px 16px;border-radius:999px}
+.status .dot.off{background:#9a8b7c;animation:none}
+.card{background:var(--char);color:var(--paper);border-radius:22px;padding:clamp(24px,3.5vw,40px);position:relative;overflow:hidden}
+.card h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,44px);margin:0 0 14px;color:var(--flour);line-height:1}
+.card p{margin:0 0 6px;color:rgba(243,233,216,.8)}
+.card .tel{display:inline-block;font-family:var(--cond);font-size:clamp(24px,3vw,32px);letter-spacing:.08em;color:var(--ember-2);text-decoration:none;margin:18px 0 26px}
+.card .tel:hover{color:#fff}
+.map{margin-top:10px;border-radius:14px;overflow:hidden;background:#2c211a;aspect-ratio:16/9}
+.map svg{width:100%;height:100%;display:block}
+.map .pin{transform-origin:200px 118px;animation:pin 2.4s var(--ease) infinite}
+@keyframes pin{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--char);color:var(--paper);padding:clamp(60px,9vw,110px) 0 40px;overflow:hidden}
+.foot__big{font-family:var(--display);font-style:italic;font-size:clamp(70px,17vw,260px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(243,233,216,.4);margin:0;white-space:nowrap;transition:color .8s}
+.foot__big:hover{color:rgba(226,98,43,.9);-webkit-text-stroke-color:transparent}
+.foot__row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;font-family:var(--cond);font-size:13px;letter-spacing:.08em;color:rgba(243,233,216,.6)}
+.foot__row a{color:var(--ember-2)}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--banner-h) + 18px);z-index:160;transform:translate(-50%,30px);opacity:0;pointer-events:none;
+  background:var(--flour);color:var(--char);border-radius:14px;padding:14px 20px;box-shadow:0 24px 50px -20px rgba(31,23,18,.7);
+  font-family:var(--cond);font-size:15px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);
+  border-left:4px solid var(--ember);transition:transform .5s var(--ease),opacity .4s;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* Curseur "miette" sur desktop */
+.crumb{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--ember);pointer-events:none;z-index:120;transform:translate(-50%,-50%) scale(0);transition:transform .3s var(--ease),width .3s,height .3s,background .3s;mix-blend-mode:multiply}
+.crumb.on{transform:translate(-50%,-50%) scale(1)}
+.crumb.big{width:54px;height:54px;background:rgba(226,98,43,.25)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:100px;text-align:left}
+  .hero__visual{width:min(86%,380px);margin-top:10px}
+  .manifesto__grid,.craft__top,.order__grid,.info__grid{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr}
+  .panel__img{position:relative;top:0;max-width:340px;margin:0 auto}
+  .steps{grid-template-columns:1fr 1fr;row-gap:50px}
+  .steps::before,.steps::after{display:none}
+  .bento{grid-template-columns:1fr 1fr}
+  .tile--a,.tile--b{grid-column:span 1;margin-top:0}
+  .tile--c{grid-column:span 2;aspect-ratio:auto;max-width:none;min-height:240px}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .nav__links{position:fixed;inset:0 0 0 auto;width:min(84vw,340px);flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding:40px 34px;background:var(--char);
+    transform:translateX(100%);transition:transform .55s var(--ease);box-shadow:-30px 0 60px rgba(0,0,0,.3);visibility:hidden}
+  .nav__links.open{transform:none;visibility:visible}
+  .nav__links a{color:var(--flour);font-size:18px}
+  .nav__links .btn{--bg:var(--ember)}
+  .menu-btn{z-index:2}
+  .menu-btn[aria-expanded="true"]{color:var(--flour)}
+  .facts{grid-template-columns:1fr}
+  .fact + .fact{padding-left:0;border-left:0;border-top:1px solid rgba(42,29,21,.25)}
+  .fact{padding:22px 0}
+  .stamp{width:100px;height:100px;left:-14px}
+  .hero__chip{right:-4px}
+  .oven{grid-template-columns:1fr}
+  .demo-banner{font-size:12px;gap:8px}
+  :root{--banner-h:58px}
+}
+@media (max-width:480px){
+  body{font-size:17px}
+  .steps{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .tile--a,.tile--b,.tile--c{grid-column:span 1;max-width:none;aspect-ratio:4/5}
+  .tile--c{aspect-ratio:auto}
+  .tabs{width:100%;justify-content:space-between}
+  .tab{padding:10px 10px;letter-spacing:.08em}
+  .row{grid-template-columns:1fr auto;}
+  .row__p{grid-column:2;grid-row:1}
+  .qty{grid-column:1 / -1}
+  .item{grid-template-columns:1fr}
+  .price{grid-row:auto;grid-column:1;justify-self:start;margin-top:6px}
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .intro{display:none}
+  .reveal,.fade-up,.hero h1 .char,.split .w > span{opacity:1!important;transform:none!important}
+  .hero__frame{clip-path:none!important}
+  .stamp,.hero__chip{opacity:1!important;transform:none!important}
+  .ticker__track{animation:none!important;transform:none}
+  .stamp__ring{animation:none!important}
+  #flour,.crumb{display:none}
+}
+</style>
+</head>
+<body class="is-loading">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro__glow"></div>
+  <svg class="intro__arch" viewBox="0 0 340 260"><path d="M20 250 V140 A150 130 0 0 1 320 140 V250 Z"/><path d="M70 250 V160 A100 90 0 0 1 270 160 V250"/></svg>
+  <p class="intro__txt">Le four s'allume…</p>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#haut" aria-label="Maison Pétrin, retour en haut">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="22" rx="17" ry="11" fill="#9b5a2c"/><ellipse cx="20" cy="20" rx="17" ry="11" fill="#c98a4b"/><path d="M9 17c3 2 5 2 7 0M16 15c3 2 5 2 7 0M23 17c3 2 5 2 7 0" stroke="#f3e9d8" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    Maison Pétrin
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="#carte">La carte</a></li>
+    <li><a href="#fournil">Le fournil</a></li>
+    <li><a href="#infos">Horaires</a></li>
+    <li><a class="btn btn--sm" href="#reserver">Réserver <span class="arr" aria-hidden="true">→</span></a></li>
+  </ul>
+</header>
+
+<main id="contenu">
+<!-- HÉROS -->
+<section class="hero" id="haut" aria-labelledby="titre">
+  <canvas id="flour" aria-hidden="true"></canvas>
+  <div>
+    <p class="hero__kicker fade-up" style="--d:.5s">Boulangerie de quartier · Place du Marché</p>
+    <h1 id="titre" aria-label="Le pain qui prend son temps">
+      <span class="line"><span data-split>Le pain</span></span>
+      <span class="line"><span data-split>qui <em>prend</em></span></span>
+      <span class="line"><span data-split>son <em>temps.</em></span></span>
+    </h1>
+    <p class="hero__lead fade-up" style="--d:1.3s">Levain naturel nourri chaque matin, 48&nbsp;heures de fermentation et une cuisson au feu de bois. Réservez ce soir, votre fournée vous attend demain.</p>
+    <div class="hero__cta fade-up" style="--d:1.5s">
+      <a class="btn" href="#reserver">Réserver pour demain <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#carte">Voir la carte</a>
+    </div>
+  </div>
+  <div class="hero__visual">
+    <div class="hero__frame" data-parallax="0.08"><img src="/img/maquettes/pain-boutique.jpg" alt="Intérieur de la boulangerie, étagères garnies de pains" width="800" height="1000"></div>
+    <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true">
+      <circle cx="70" cy="70" r="66" fill="#fbf7ef"/>
+      <g class="stamp__ring">
+        <defs><path id="circ" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+        <text><textPath href="#circ">au feu de bois · au levain · au feu de bois · au levain ·</textPath></text>
+      </g>
+      <path d="M52 78c0-12 8-22 18-22s18 10 18 22c0 4-8 8-18 8s-18-4-18-8z" fill="#9b5a2c"/>
+      <path d="M60 68l6 6M68 64l6 6M76 66l5 5" stroke="#fbf7ef" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="hero__chip" aria-live="polite"><span class="dot" aria-hidden="true"></span><span>Prochaine fournée<b id="nextBatch">—</b></span></div>
+  </div>
+  <svg class="hero__wheat" viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor"><path d="M100 190V40" stroke="currentColor" stroke-width="3"/><ellipse cx="88" cy="60" rx="8" ry="18" transform="rotate(-25 88 60)"/><ellipse cx="112" cy="60" rx="8" ry="18" transform="rotate(25 112 60)"/><ellipse cx="88" cy="92" rx="8" ry="18" transform="rotate(-25 88 92)"/><ellipse cx="112" cy="92" rx="8" ry="18" transform="rotate(25 112 92)"/><ellipse cx="88" cy="124" rx="8" ry="18" transform="rotate(-25 88 124)"/><ellipse cx="112" cy="124" rx="8" ry="18" transform="rotate(25 112 124)"/><ellipse cx="100" cy="34" rx="7" ry="16"/></g></svg>
+  <div class="hero__scroll" aria-hidden="true">Défiler<i></i></div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Tradition</span><span>Grand levain</span><span>Croissant pur beurre</span><span>Pain de seigle</span><span>Tarte de saison</span><span>Brioche feuilletée</span>
+    <span>Tradition</span><span>Grand levain</span><span>Croissant pur beurre</span><span>Pain de seigle</span><span>Tarte de saison</span><span>Brioche feuilletée</span>
+  </div>
+</div>
+
+<!-- MANIFESTE -->
+<section class="manifesto sec-pad" aria-labelledby="t-manif">
+  <div class="wrap">
+    <div class="manifesto__grid">
+      <div>
+        <p class="eyebrow reveal"><b>01</b> Notre manière</p>
+        <h2 class="h2 split" id="t-manif" data-split-words>Farine, eau, sel <em>&amp; patience.</em></h2>
+      </div>
+      <p class="big reveal" style="--d:.15s">Chez Maison Pétrin, on pétrit à la main et on laisse la pâte décider. Nos farines viennent de moulins de la région, notre levain a son caractère, et le four à bois donne cette croûte qui chante en refroidissant.</p>
+    </div>
+    <div class="facts">
+      <div class="fact reveal"><div class="fact__n"><span data-count="48">0</span><sup>h</sup></div><div class="fact__l">de fermentation lente</div></div>
+      <div class="fact reveal" style="--d:.1s"><div class="fact__n"><span data-count="280">0</span><sup>°C</sup></div><div class="fact__l">dans le four à bois</div></div>
+      <div class="fact reveal" style="--d:.2s"><div class="fact__n"><span data-count="4">0</span><sup>h</sup></div><div class="fact__l">du matin, le fournil s'éveille</div></div>
+    </div>
+    <svg class="score-line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 120 10, 200 50, 320 30 S 520 8, 640 32 S 860 54, 980 26 S 1140 14, 1200 30"/></svg>
+  </div>
+</section>
+
+<!-- CARTE -->
+<section class="menu sec-pad" id="carte" aria-labelledby="t-carte">
+  <div class="wrap">
+    <div class="menu__head">
+      <div>
+        <p class="eyebrow reveal"><b>02</b> La carte du jour</p>
+        <h2 class="h2 split" id="t-carte" data-split-words>Sortis du <em>four</em></h2>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="Catégories">
+        <span class="tabs__pill" aria-hidden="true"></span>
+        <button class="tab" role="tab" id="tab-pains" aria-controls="p-pains" aria-selected="true">Pains</button>
+        <button class="tab" role="tab" id="tab-vien" aria-controls="p-vien" aria-selected="false" tabindex="-1">Viennoiseries</button>
+        <button class="tab" role="tab" id="tab-pat" aria-controls="p-pat" aria-selected="false" tabindex="-1">Pâtisseries</button>
+      </div>
+    </div>
+
+    <div class="panel" id="p-pains" role="tabpanel" aria-labelledby="tab-pains">
+      <figure class="panel__img" style="margin:0"><img src="/img/maquettes/pain-tradition.jpg" alt="Pains de campagne dans un panier en osier" width="400" height="500" loading="lazy"><figcaption>Au levain</figcaption></figure>
+      <ul class="items">
+        <li class="item" style="--i:0"><h3>Baguette tradition</h3><p>Farine de blé T65, pointe de levain, croûte fine et mie alvéolée.</p><span class="price">1,30 €</span></li>
+        <li class="item" style="--i:1"><h3>Grand levain <span class="tag">Feu de bois</span></h3><p>Miche de campagne à la coupe, 48&nbsp;h de fermentation. Le kilo.</p><span class="price">7,80 €</span></li>
+        <li class="item" style="--i:2"><h3>Pain de seigle</h3><p>Seigle complet, mie dense et légèrement acidulée, idéal avec les huîtres.</p><span class="price">4,20 €</span></li>
+        <li class="item" style="--i:3"><h3>Petit épeautre &amp; graines</h3><p>Lin, tournesol, sésame torréfié. 400&nbsp;g.</p><span class="price">4,90 €</span></li>
+        <li class="item" style="--i:4"><h3>Fougasse du marché</h3><p>Olives, herbes, huile d'olive. Le samedi uniquement.</p><span class="price">3,60 €</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" id="p-vien" role="tabpanel" aria-labelledby="tab-vien" hidden>
+      <figure class="panel__img" style="margin:0"><img src="/img/maquettes/pain-croissant.jpg" alt="Tas de croissants dorés" width="400" height="500" loading="lazy"><figcaption>Pur beurre</figcaption></figure>
+      <ul class="items">
+        <li class="item" style="--i:0"><h3>Croissant pur beurre</h3><p>Trois jours de tourage, feuilletage croustillant, cœur fondant.</p><span class="price">1,20 €</span></li>
+        <li class="item" style="--i:1"><h3>Pain au chocolat</h3><p>Deux barres de chocolat noir 64&nbsp;%.</p><span class="price">1,35 €</span></li>
+        <li class="item" style="--i:2"><h3>Brioche feuilletée <span class="tag">Maison</span></h3><p>À partager, parfumée à la fleur d'oranger.</p><span class="price">6,50 €</span></li>
+        <li class="item" style="--i:3"><h3>Chausson aux pommes</h3><p>Compotée de pommes du verger voisin, pointe de vanille.</p><span class="price">2,10 €</span></li>
+        <li class="item" style="--i:4"><h3>Pain aux raisins</h3><p>Crème pâtissière légère, raisins macérés.</p><span class="price">1,80 €</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" id="p-pat" role="tabpanel" aria-labelledby="tab-pat" hidden>
+      <figure class="panel__img" style="margin:0"><img src="/img/maquettes/pain-tarte.jpg" alt="Tarte aux fruits rouges" width="400" height="500" loading="lazy"><figcaption>De saison</figcaption></figure>
+      <ul class="items">
+        <li class="item" style="--i:0"><h3>Tarte aux fruits rouges</h3><p>Pâte sablée, crème vanille, fruits du moment. Part individuelle.</p><span class="price">4,50 €</span></li>
+        <li class="item" style="--i:1"><h3>Flan pâtissier</h3><p>Haut, crémeux, cuit dans le four à bois en fin de fournée.</p><span class="price">3,20 €</span></li>
+        <li class="item" style="--i:2"><h3>Éclair au café</h3><p>Pâte à choux, crème au café torréfié dans le quartier.</p><span class="price">3,40 €</span></li>
+        <li class="item" style="--i:3"><h3>Tarte entière (6 parts)</h3><p>Sur réservation la veille avant 18&nbsp;h.</p><span class="price">24,00 €</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOURNIL -->
+<section class="craft sec-pad" id="fournil" aria-labelledby="t-four">
+  <div class="wrap">
+    <div class="craft__top">
+      <div>
+        <p class="eyebrow reveal"><b>03</b> Le fournil</p>
+        <h2 class="h2 split" id="t-four" data-split-words>Une nuit pour <em>une croûte.</em></h2>
+        <p class="craft__intro reveal" style="--d:.15s">Le four à sole est chauffé au bois de hêtre dès trois heures. Quand la braise est poussée, la chaleur accumulée dans la pierre cuit le pain lentement, de l'intérieur.</p>
+      </div>
+      <div class="craft__photo reveal" style="--d:.1s"><img src="/img/maquettes/pain-boutique.jpg" alt="" data-parallax="0.12" width="800" height="600" loading="lazy"></div>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li class="step reveal"><div class="step__ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 26h16M10 26c-2-6 0-14 6-18 6 4 8 12 6 18"/><path d="M16 12v8"/></svg></div><p class="step__t">La veille</p><h3>Rafraîchir</h3><p>Le levain est nourri de farine et d'eau tiède, puis laissé à lever.</p></li>
+      <li class="step reveal" style="--d:.12s"><div class="step__ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 20c0-6 4-10 10-10s10 4 10 10H6z"/><path d="M4 24h24"/><path d="M12 16c2 1 6 1 8 0"/></svg></div><p class="step__t">16 h</p><h3>Pétrir</h3><p>Pétrissage lent, puis repos en bac au frais toute la nuit.</p></li>
+      <li class="step reveal" style="--d:.24s"><div class="step__ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="16" cy="18" rx="11" ry="7"/><path d="M10 15l4 4M15 13l4 4M20 14l3 3"/></svg></div><p class="step__t">4 h</p><h3>Façonner</h3><p>Chaque pâton est façonné à la main puis grigné à la lame.</p></li>
+      <li class="step reveal" style="--d:.36s"><div class="step__ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 26V16a12 10 0 0 1 24 0v10z"/><path d="M12 26c0-4 2-6 4-9 2 3 4 5 4 9"/></svg></div><p class="step__t">5 h 30</p><h3>Cuire</h3><p>Enfournés à la pelle, sur la pierre brûlante. 45 minutes de patience.</p></li>
+    </ol>
+
+    <div class="oven reveal" id="oven">
+      <div class="oven__temp"><span id="tempVal">20</span><small>°C</small></div>
+      <div>
+        <div class="oven__meta">Température de sole · avant enfournement</div>
+        <div class="heat" aria-hidden="true"><i id="heatBar"></i></div>
+        <p>Au-delà de 260&nbsp;°C, la croûte caramélise et se fend en « oreille » le long de la grigne : c'est la signature d'un pain cuit au bois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="gallery sec-pad" aria-labelledby="t-gal">
+  <div class="wrap">
+    <p class="eyebrow reveal"><b>04</b> Sur le comptoir</p>
+    <h2 class="h2 split" id="t-gal" data-split-words>Le matin, <em>ça sent bon.</em></h2>
+    <div class="bento">
+      <figure class="tile tile--a reveal" style="margin:0"><img src="/img/maquettes/pain-croissant.jpg" alt="Croissants du matin" width="400" height="533" loading="lazy"><span class="tile__label">7 h · viennoiseries</span></figure>
+      <figure class="tile tile--b reveal" style="margin:0;--d:.12s"><img src="/img/maquettes/pain-tarte.jpg" alt="Tarte aux fruits rouges" width="400" height="533" loading="lazy"><span class="tile__label">11 h · pâtisseries</span></figure>
+      <div class="tile tile--c reveal" style="--d:.24s"><q>Un bon pain, c'est une farine honnête et quelqu'un qui ne se presse pas.</q><span>La philosophie de la maison</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSERVATION -->
+<section class="order sec-pad" id="reserver" aria-labelledby="t-res">
+  <div class="wrap order__grid">
+    <div>
+      <p class="eyebrow reveal"><b>05</b> Réservation</p>
+      <h2 class="h2 split" id="t-res" data-split-words>Votre pain, <em>mis de côté.</em></h2>
+      <p class="order__intro reveal" style="--d:.1s">Commandez avant 19&nbsp;h, retirez dès l'ouverture le lendemain. Pas de file, pas de rupture : votre fournée porte votre nom.</p>
+      <ol class="order__how reveal" style="--d:.2s">
+        <li><b>01</b> Composez votre panier ci-contre.</li>
+        <li><b>02</b> Validez avant 19&nbsp;h la veille.</li>
+        <li><b>03</b> Passez au comptoir, c'est prêt.</li>
+      </ol>
+    </div>
+    <div class="ticket reveal" style="--d:.15s" role="region" aria-labelledby="ticketTitle">
+      <div class="ticket__head"><strong id="ticketTitle">Pour demain</strong><span id="ticketDate">—</span></div>
+      <div id="rows"></div>
+      <div class="ticket__total"><span>Total estimé</span><strong id="total" aria-live="polite">0,00 €</strong></div>
+      <button class="btn js-disabled" type="button">Réserver ma fournée <span class="arr" aria-hidden="true">→</span></button>
+      <p class="ticket__note">Maquette : aucune donnée n'est envoyée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS -->
+<section class="info sec-pad" id="infos" aria-labelledby="t-info">
+  <div class="wrap">
+    <p class="eyebrow reveal"><b>06</b> Nous trouver</p>
+    <h2 class="h2 split" id="t-info" data-split-words>Le four est <em>ouvert.</em></h2>
+    <div class="info__grid">
+      <div class="reveal">
+        <table class="hours" id="hours">
+          <caption>Horaires d'ouverture</caption>
+          <tbody>
+            <tr data-d="1" class="closed"><th scope="row">Lundi</th><td>Fermé</td></tr>
+            <tr data-d="2"><th scope="row">Mardi</th><td>7 h – 13 h · 15 h 30 – 19 h 30</td></tr>
+            <tr data-d="3"><th scope="row">Mercredi</th><td>7 h – 13 h · 15 h 30 – 19 h 30</td></tr>
+            <tr data-d="4"><th scope="row">Jeudi</th><td>7 h – 13 h · 15 h 30 – 19 h 30</td></tr>
+            <tr data-d="5"><th scope="row">Vendredi</th><td>7 h – 13 h · 15 h 30 – 19 h 30</td></tr>
+            <tr data-d="6"><th scope="row">Samedi</th><td>6 h 30 – 19 h 30</td></tr>
+            <tr data-d="0"><th scope="row">Dimanche</th><td>7 h – 13 h</td></tr>
+          </tbody>
+        </table>
+        <div class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="statusTxt">—</span></div>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <h3>Place du Marché</h3>
+        <p>Maison Pétrin — boulangerie fictive</p>
+        <p>Face à la fontaine, à l'angle des halles.</p>
+        <a class="tel" href="tel:+33600000000">06 00 00 00 00</a>
+        <div class="map" aria-hidden="true">
+          <svg viewBox="0 0 400 225">
+            <rect width="400" height="225" fill="#2c211a"/>
+            <g stroke="#4a3a2e" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 160 L410 120"/><path d="M120 -10 L170 240"/><path d="M300 -10 C 280 80, 320 150, 290 240"/></g>
+            <g stroke="#3a2d24" stroke-width="6" fill="none"><path d="M-10 60 L410 40"/><path d="M40 -10 L60 240"/></g>
+            <circle cx="200" cy="135" r="38" fill="#3a2d24" stroke="#5a4636" stroke-width="2"/>
+            <text x="200" y="185" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="10" letter-spacing="2" fill="#a8927c">PLACE DU MARCHÉ</text>
+            <g class="pin"><path d="M200 132c-10-12-16-20-16-28a16 16 0 0 1 32 0c0 8-6 16-16 28z" fill="#e2622b"/><circle cx="200" cy="104" r="6" fill="#fbf7ef"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big" aria-hidden="true">Maison Pétrin</p>
+    <div class="foot__row">
+      <span>Maison Pétrin est une entreprise fictive · Place du Marché · 06 00 00 00 00</span>
+      <span>Maquette réalisée par DémarchesPro · <a href="/services.html#maquettes">Voir les services</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="toastTxt">Maquette : cette action est désactivée.</span></div>
+<div class="crumb" id="crumb" aria-hidden="true"></div>
+
+<div class="demo-banner" role="note">
+  <span>Maquette d'exemple : entreprise fictive, réalisée par DémarchesPro</span>
+  <a href="/services.html#maquettes">Retour aux services</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var body = document.body;
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* ---- Découpe du titre en lettres ---- */
+  var ci = 0;
+  $$("[data-split]").forEach(function(el){
+    var walk = function(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/( )/).forEach(function(word){
+            if(word === " "){ frag.appendChild(document.createTextNode(" ")); return; }
+            if(!word) return;
+            var w = document.createElement("span"); w.className = "wd";
+            word.split("").forEach(function(ch){
+              var s = document.createElement("span");
+              s.className = "char"; s.setAttribute("aria-hidden","true");
+              s.style.setProperty("--i", ci++); s.textContent = ch;
+              w.appendChild(s);
+            });
+            frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if(n.nodeType === 1){ walk(n); }
+      });
+    };
+    walk(el);
+  });
+
+  /* ---- Découpe des titres h2 en mots ---- */
+  $$("[data-split-words]").forEach(function(el){
+    var i = 0;
+    var walk = function(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part) return;
+            if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(" ")); return; }
+            var w = document.createElement("span"); w.className = "w";
+            var s = document.createElement("span"); s.textContent = part; s.style.setProperty("--i", i++);
+            w.appendChild(s); frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if(n.nodeType === 1){ walk(n); }
+      });
+    };
+    walk(el);
+  });
+
+  /* ---- Intro orchestrée ---- */
+  var start = function(){
+    body.classList.remove("is-loading");
+    body.classList.add("is-ready");
+  };
+  if(reduce){ start(); }
+  else { window.addEventListener("load", function(){ setTimeout(start, 1150); }); setTimeout(start, 3200); }
+
+  /* ---- Nav ---- */
+  var nav = $("#nav");
+  var onScrollNav = function(){ nav.classList.toggle("is-scrolled", window.scrollY > 30); };
+  window.addEventListener("scroll", onScrollNav, {passive:true}); onScrollNav();
+  var menuBtn = $("#menuBtn"), links = $("#navLinks");
+  var setMenu = function(open){
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    links.classList.toggle("open", open);
+  };
+  menuBtn.addEventListener("click", function(){ setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
+  $$("a", links).forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && links.classList.contains("open")){ setMenu(false); menuBtn.focus(); } });
+
+  /* ---- Révélations au défilement ---- */
+  var counted = function(el){
+    var target = +el.getAttribute("data-count"), t0 = null, dur = 1600;
+    if(reduce){ el.textContent = target; return; }
+    var step = function(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t - t0)/dur, 1), e = 1 - Math.pow(1-p, 4);
+      el.textContent = Math.round(target * e);
+      if(p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  var heatOven = function(){
+    var val = $("#tempVal"), bar = $("#heatBar"), target = 280;
+    bar.style.width = "93%";
+    if(reduce){ val.textContent = target; return; }
+    var t0 = null, dur = 2600;
+    var step = function(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t-t0)/dur,1), e = 1 - Math.pow(1-p,3);
+      val.textContent = Math.round(20 + (target-20)*e);
+      if(p<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  var targets = $$(".reveal, .split, .score-line, #steps");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add("in");
+        $$("[data-count]", el).forEach(counted);
+        if(el.id === "oven") heatOven();
+        io.unobserve(el);
+      });
+    }, {threshold:.18, rootMargin:"0px 0px -6% 0px"});
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add("in"); });
+    $$("[data-count]").forEach(counted); heatOven();
+  }
+
+  /* ---- Parallaxe ---- */
+  var px = $$("[data-parallax]");
+  if(!reduce && px.length){
+    var ticking = false;
+    var update = function(){
+      var vh = window.innerHeight;
+      px.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.bottom < -100 || r.top > vh + 100) return;
+        var c = (r.top + r.height/2 - vh/2);
+        var k = parseFloat(el.getAttribute("data-parallax")) || .1;
+        var target = el.tagName === "IMG" ? el : el.querySelector("img");
+        if(target) target.style.transform = "translate3d(0," + (-c*k).toFixed(1) + "px,0) scale(1.04)";
+      });
+      ticking = false;
+    };
+    window.addEventListener("scroll", function(){ if(!ticking){ requestAnimationFrame(update); ticking = true; } }, {passive:true});
+    window.addEventListener("resize", update);
+    setTimeout(update, 1800);
+  }
+
+  /* ---- Farine qui flotte (canvas) ---- */
+  var cv = $("#flour");
+  if(cv && !reduce && cv.getContext){
+    var ctx = cv.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio||1, 2), parts = [], mx = -999, my = -999, running = true;
+    var size = function(){
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n = Math.round(Math.min(90, W*H/14000));
+      parts = [];
+      for(var i=0;i<n;i++) parts.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2.2+.4, vx:(Math.random()-.5)*.15, vy:-(Math.random()*.25+.05), a:Math.random()*.5+.2, p:Math.random()*6.28});
+    };
+    size(); window.addEventListener("resize", size);
+    cv.parentNode.addEventListener("pointermove", function(e){ var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    cv.parentNode.addEventListener("pointerleave", function(){ mx = my = -999; });
+    new IntersectionObserver(function(en){ running = en[0].isIntersecting; if(running) requestAnimationFrame(loop); }).observe(cv);
+    var loop = function(){
+      if(!running) return;
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<parts.length;i++){
+        var p = parts[i]; p.p += .01;
+        var dx = p.x - mx, dy = p.y - my, d2 = dx*dx + dy*dy;
+        if(d2 < 9000){ var f = (9000 - d2)/9000; p.x += dx*.02*f; p.y += dy*.02*f; }
+        p.x += p.vx + Math.sin(p.p)*.2; p.y += p.vy;
+        if(p.y < -5){ p.y = H + 5; p.x = Math.random()*W; }
+        if(p.x < -5) p.x = W + 5; if(p.x > W + 5) p.x = -5;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283);
+        ctx.fillStyle = "rgba(255,252,245," + p.a + ")"; ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  /* ---- Onglets de la carte ---- */
+  var tabs = $$(".tab"), pill = $(".tabs__pill");
+  var movePill = function(tab){ pill.style.width = tab.offsetWidth + "px"; pill.style.transform = "translateX(" + tab.offsetLeft + "px)"; };
+  var select = function(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute("aria-controls"));
+      p.hidden = !on;
+      if(on){ p.classList.remove("anim"); void p.offsetWidth; p.classList.add("anim"); }
+    });
+    movePill(tab); if(focus) tab.focus();
+  };
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ select(t); });
+    t.addEventListener("keydown", function(e){
+      var n = null;
+      if(e.key === "ArrowRight") n = tabs[(i+1)%tabs.length];
+      if(e.key === "ArrowLeft") n = tabs[(i-1+tabs.length)%tabs.length];
+      if(e.key === "Home") n = tabs[0];
+      if(e.key === "End") n = tabs[tabs.length-1];
+      if(n){ e.preventDefault(); select(n, true); }
+    });
+  });
+  var initPill = function(){ var a = $(".tab[aria-selected='true']"); if(a) movePill(a); };
+  window.addEventListener("resize", initPill); window.addEventListener("load", initPill); initPill();
+
+  /* ---- Prochaine fournée & statut ---- */
+  var batches = [[6,30],[8,0],[11,0],[16,30]];
+  var now = new Date();
+  var mins = now.getHours()*60 + now.getMinutes();
+  var nb = null;
+  for(var b=0;b<batches.length;b++){ if(batches[b][0]*60 + batches[b][1] > mins){ nb = batches[b]; break; } }
+  var fmt = function(h,m){ return h + " h " + (m ? (m<10?"0":"") + m : ""); };
+  $("#nextBatch").textContent = nb ? "aujourd'hui, " + fmt(nb[0],nb[1]).trim() : "demain, 6 h 30";
+
+  var day = now.getDay();
+  var row = $("#hours tr[data-d='" + day + "']"); if(row) row.classList.add("today");
+  var sched = {0:[[420,780]],1:[],2:[[420,780],[930,1170]],3:[[420,780],[930,1170]],4:[[420,780],[930,1170]],5:[[420,780],[930,1170]],6:[[390,1170]]};
+  var open = (sched[day]||[]).some(function(s){ return mins >= s[0] && mins < s[1]; });
+  $("#statusTxt").textContent = open ? "Ouvert en ce moment (horaires fictifs)" : "Fermé pour l'instant (horaires fictifs)";
+  if(!open) $("#status .dot").classList.add("off");
+
+  var tm = new Date(now.getTime() + 864e5);
+  var jours = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  var moisN = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  $("#ticketDate").textContent = jours[tm.getDay()] + " " + tm.getDate() + " " + moisN[tm.getMonth()];
+
+  /* ---- Ticket de réservation (local uniquement) ---- */
+  var products = [
+    {n:"Baguette tradition", d:"Croûte fine", p:1.30, q:2},
+    {n:"Grand levain (½ kg)", d:"Feu de bois", p:3.90, q:1},
+    {n:"Croissant pur beurre", d:"Viennoiserie", p:1.20, q:4},
+    {n:"Tarte aux fruits rouges", d:"Part individuelle", p:4.50, q:0}
+  ];
+  var euro = function(v){ return v.toFixed(2).replace(".", ",") + " €"; };
+  var rowsEl = $("#rows");
+  products.forEach(function(pr, i){
+    var r = document.createElement("div"); r.className = "row";
+    r.innerHTML = '<div class="row__n">' + pr.n + '<small>' + pr.d + ' · ' + euro(pr.p) + '</small></div>' +
+      '<div class="qty"><button type="button" data-a="-1" aria-label="Retirer : ' + pr.n + '">−</button>' +
+      '<output aria-live="polite" aria-label="Quantité ' + pr.n + '">' + pr.q + '</output>' +
+      '<button type="button" data-a="1" aria-label="Ajouter : ' + pr.n + '">+</button></div>' +
+      '<div class="row__p">' + euro(pr.p*pr.q) + '</div>';
+    rowsEl.appendChild(r);
+    var out = $("output", r), sub = $(".row__p", r);
+    $$("button", r).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        pr.q = Math.max(0, Math.min(20, pr.q + (+btn.getAttribute("data-a"))));
+        out.textContent = pr.q; sub.textContent = euro(pr.p*pr.q);
+        out.classList.remove("bump"); void out.offsetWidth; out.classList.add("bump");
+        total();
+      });
+    });
+  });
+  var totalEl = $("#total");
+  var total = function(){ var t = products.reduce(function(a,p){ return a + p.p*p.q; }, 0); totalEl.textContent = euro(t); };
+  total();
+
+  /* ---- Actions désactivées ---- */
+  var toast = $("#toast"), tt;
+  var showToast = function(){
+    toast.classList.add("show"); clearTimeout(tt);
+    tt = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  };
+  $$(".js-disabled").forEach(function(b){ b.addEventListener("click", showToast); });
+
+  /* ---- Curseur miette (pointeur fin uniquement) ---- */
+  var crumb = $("#crumb");
+  if(!reduce && window.matchMedia("(pointer: fine)").matches){
+    var cx = 0, cy = 0, tx = 0, ty = 0, raf = null;
+    var follow = function(){ cx += (tx-cx)*.22; cy += (ty-cy)*.22; crumb.style.left = cx + "px"; crumb.style.top = cy + "px"; raf = requestAnimationFrame(follow); };
+    document.addEventListener("pointermove", function(e){ tx = e.clientX; ty = e.clientY; crumb.classList.add("on"); if(!raf) follow(); });
+    document.addEventListener("pointerleave", function(){ crumb.classList.remove("on"); });
+    $$("a, button, .item, .tile").forEach(function(el){
+      el.addEventListener("pointerenter", function(){ crumb.classList.add("big"); });
+      el.addEventListener("pointerleave", function(){ crumb.classList.remove("big"); });
+    });
+  }
+})();
+</script>
+</body>
+</html>
