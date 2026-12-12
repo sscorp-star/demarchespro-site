@@ -48,6 +48,9 @@
   <li class="panel" data-n="7"><span class="n">7</span><h2>Passer à la facture électronique</h2>
     <p>Réception obligatoire depuis septembre 2026, émission en septembre 2027 pour les petites entreprises. Votre dossier est complet : il ne reste plus qu'à facturer.</p>
     <a href="/#quiz">Le diagnostic gratuit</a></li>
+  <li class="panel" data-n="8"><span class="n">8</span><h2>Faire connaître votre activité</h2>
+    <p>Votre entreprise est en règle, il reste à la faire voir. Site internet, réseaux sociaux, création de contenu : nous vous aidons à exister en ligne, à votre rythme et sur devis.</p>
+    <a href="#visibilite">Site, réseaux sociaux et contenu</a></li>
 </ol>
 
 <div class="stage" id="stage" aria-hidden="true">
@@ -67,8 +70,8 @@
 </section>
 
 <section class="svc-visibilite" id="visibilite">
-<h2>Faire connaître votre activité</h2>
-<p class="lead">Votre entreprise existe, il reste à la faire voir. Nous vous aidons aussi à exister en ligne, à votre rythme et sur devis.</p>
+<h2>Site internet, réseaux sociaux et contenu</h2>
+<p class="lead">Ce que nous faisons pour faire connaître votre activité, à votre rythme et sur devis.</p>
 <div class="grid3">
   <div class="card"><b>Création de site internet</b>
     <p>Un site simple et rapide qui présente votre activité, vos tarifs et vos coordonnées : pages, formulaire de contact, mentions légales, référencement de base. Vous restez propriétaire du nom de domaine et du contenu.</p></div>
@@ -117,7 +120,7 @@
   const stage = document.getElementById("stage"), story = document.getElementById("story");
   const panels = [...document.querySelectorAll(".panel")];
   const set = n => {
-    stage.dataset.step = n;
+    stage.dataset.step = Math.min(n, 7); /* étape 8 : le dossier reste complet */
     panels.forEach(p => p.classList.toggle("on", +p.dataset.n === n));
   };
   set(1);
